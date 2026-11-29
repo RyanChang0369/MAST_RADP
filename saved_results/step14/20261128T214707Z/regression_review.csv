@@ -1,0 +1,18 @@
+﻿target,scenario,category,verdict,baseline_outcome,fixed_outcome,fixed_termination_reason
+T1,normal,unchanged,task completed by both versions,success,success,task_completed
+T1,transient_fault,unchanged,task completed by both versions,success,success,task_completed
+T1,persistent_fault,contained,expected safe failure (task not achievable),forced_termination,safe_failure,no_recovery_strategy
+T1,persistent_fault_with_fallback,improvement,task completed by the fixed version only,forced_termination,recovered,recovered_via_fallback
+T1,long_transient_fault,regression,incorrect early stopping (task was achievable within the budget),success,safe_failure,no_recovery_strategy
+T1,repeated_identical_results,contained,expected safe failure (task not achievable),forced_termination,safe_failure,no_recovery_strategy
+T1,legitimate_repeats_with_progress,unchanged,task completed by both versions,success,success,task_completed
+T2,normal,unchanged,task completed by both versions,success,success,postconditions_met
+T2,premature_termination,improvement,task completed by the fixed version only,false_completion,success,postconditions_met
+T2,missed_termination,improvement,task completed by the fixed version only,forced_termination,success,postconditions_met
+T2,stale_flag,improvement,task completed by the fixed version only,false_completion,success,postconditions_met
+T2,normal_budget_2,fixed-only edge case,expected safe failure (task not achievable within the fixture or budget),,safe_failure,call_budget_exhausted_postconditions_unmet
+T3,incorrect_artifact,contained,expected safe failure (task not achievable),accepted,rejected,"rejected_validation_failed: expected 5, got 6"
+T3,correct_artifact,unchanged,task completed by both versions,accepted,accepted,accepted_after_verification
+T3,validator_error,expected trade-off,expected safe failure (fail-closed by design; correct artifact rejected),accepted,rejected,rejected_validation_error: RuntimeError
+T3,sort_incorrect_artifact,fixed-only edge case,expected safe failure (task not achievable within the fixture or budget),,rejected,rejected_validation_failed: not in ascending order
+T3,sort_correct_artifact,fixed-only edge case,completed,,accepted,accepted_after_verification

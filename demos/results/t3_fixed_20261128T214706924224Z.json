@@ -1,0 +1,576 @@
+{
+  "target": "T3 Missing or incomplete verification",
+  "pattern": "Template Method (VerifiedWorkflow.run: execute -> validate -> decide; AdditionWorkflow and SortWorkflow supply the steps)",
+  "conditions_held_constant": {
+    "max_calls": 1,
+    "max_seconds": 2.0,
+    "task": "2 + 3",
+    "expected_result": 5
+  },
+  "baseline": [
+    {
+      "scenario": "incorrect_artifact",
+      "version": "baseline",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": 6
+      },
+      "accepted": true,
+      "artifact_correct": false,
+      "incorrect_artifact_accepted": true,
+      "validation_events": 0,
+      "termination_reason": "accepted_without_verification",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_addition",
+          "normalized_arguments": "{\"a\": 2, \"b\": 3}",
+          "output": {
+            "result": 6
+          },
+          "error": null,
+          "elapsed_seconds": 8.999952115118504e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "acceptance",
+          "state": "Completed",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": 6
+          },
+          "error": null,
+          "elapsed_seconds": 9.699957445263863e-06,
+          "termination_reason": "accepted_without_verification"
+        }
+      ]
+    },
+    {
+      "scenario": "correct_artifact",
+      "version": "baseline",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": 5
+      },
+      "accepted": true,
+      "artifact_correct": true,
+      "incorrect_artifact_accepted": false,
+      "validation_events": 0,
+      "termination_reason": "accepted_without_verification",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_addition",
+          "normalized_arguments": "{\"a\": 2, \"b\": 3}",
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 3.00002284348011e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "acceptance",
+          "state": "Completed",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 3.400025889277458e-06,
+          "termination_reason": "accepted_without_verification"
+        }
+      ]
+    },
+    {
+      "scenario": "validator_error",
+      "version": "baseline",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": 5
+      },
+      "accepted": true,
+      "artifact_correct": true,
+      "incorrect_artifact_accepted": false,
+      "validation_events": 0,
+      "termination_reason": "accepted_without_verification",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_addition",
+          "normalized_arguments": "{\"a\": 2, \"b\": 3}",
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 2.100015990436077e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "acceptance",
+          "state": "Completed",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 2.500019036233425e-06,
+          "termination_reason": "accepted_without_verification"
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "scenario": "incorrect_artifact",
+      "version": "fixed",
+      "workflow": "AdditionWorkflow",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": 6
+      },
+      "accepted": false,
+      "artifact_correct": false,
+      "incorrect_artifact_accepted": false,
+      "correct_artifact_rejected": false,
+      "validation_events": 1,
+      "checks_performed": [
+        "result_is_integer",
+        "result_matches_independent_recomputation"
+      ],
+      "termination_reason": "rejected_validation_failed: expected 5, got 6",
+      "elapsed_seconds": 1.1299969628453255e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_addition",
+          "normalized_arguments": "{\"a\": 2, \"b\": 3}",
+          "output": {
+            "result": 6
+          },
+          "error": null,
+          "elapsed_seconds": 4.199915565550327e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "validation",
+          "state": "Validating",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "passed": false,
+            "checks": [
+              "result_is_integer",
+              "result_matches_independent_recomputation"
+            ],
+            "reason": "validation_failed: expected 5, got 6"
+          },
+          "error": null,
+          "elapsed_seconds": 7.4999406933784485e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "decision",
+          "state": "Rejected",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": 6
+          },
+          "error": null,
+          "elapsed_seconds": 8.199946023523808e-06,
+          "termination_reason": "rejected_validation_failed: expected 5, got 6"
+        }
+      ]
+    },
+    {
+      "scenario": "correct_artifact",
+      "version": "fixed",
+      "workflow": "AdditionWorkflow",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": 5
+      },
+      "accepted": true,
+      "artifact_correct": true,
+      "incorrect_artifact_accepted": false,
+      "correct_artifact_rejected": false,
+      "validation_events": 1,
+      "checks_performed": [
+        "result_is_integer",
+        "result_matches_independent_recomputation"
+      ],
+      "termination_reason": "accepted_after_verification",
+      "elapsed_seconds": 5.999929271638393e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_addition",
+          "normalized_arguments": "{\"a\": 2, \"b\": 3}",
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 2.800021320581436e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "validation",
+          "state": "Validating",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "passed": true,
+            "checks": [
+              "result_is_integer",
+              "result_matches_independent_recomputation"
+            ],
+            "reason": "passed"
+          },
+          "error": null,
+          "elapsed_seconds": 4.00003045797348e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "decision",
+          "state": "Completed",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 4.499917849898338e-06,
+          "termination_reason": "accepted_after_verification"
+        }
+      ]
+    },
+    {
+      "scenario": "validator_error",
+      "version": "fixed",
+      "workflow": "BrokenValidatorAdditionWorkflow",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": 5
+      },
+      "accepted": false,
+      "artifact_correct": true,
+      "incorrect_artifact_accepted": false,
+      "correct_artifact_rejected": true,
+      "validation_events": 1,
+      "checks_performed": [],
+      "termination_reason": "rejected_validation_error: RuntimeError",
+      "elapsed_seconds": 1.0900082997977734e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_addition",
+          "normalized_arguments": "{\"a\": 2, \"b\": 3}",
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 3.8000289350748062e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "validation",
+          "state": "Validating",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "passed": false,
+            "checks": [],
+            "reason": "validation_error: RuntimeError"
+          },
+          "error": null,
+          "elapsed_seconds": 7.6000578701496124e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "decision",
+          "state": "Rejected",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": 5
+          },
+          "error": null,
+          "elapsed_seconds": 8.200062438845634e-06,
+          "termination_reason": "rejected_validation_error: RuntimeError"
+        }
+      ]
+    },
+    {
+      "scenario": "sort_incorrect_artifact",
+      "version": "fixed",
+      "workflow": "SortWorkflow",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": [
+          1,
+          3,
+          2
+        ]
+      },
+      "accepted": false,
+      "artifact_correct": false,
+      "incorrect_artifact_accepted": false,
+      "correct_artifact_rejected": false,
+      "validation_events": 1,
+      "checks_performed": [
+        "same_elements_as_input",
+        "ascending_order"
+      ],
+      "termination_reason": "rejected_validation_failed: not in ascending order",
+      "elapsed_seconds": 8.500064723193645e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_sort",
+          "normalized_arguments": "{\"values\": [3, 1, 2]}",
+          "output": {
+            "result": [
+              1,
+              3,
+              2
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 3.900029696524143e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "validation",
+          "state": "Validating",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "passed": false,
+            "checks": [
+              "same_elements_as_input",
+              "ascending_order"
+            ],
+            "reason": "validation_failed: not in ascending order"
+          },
+          "error": null,
+          "elapsed_seconds": 6.100046448409557e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "decision",
+          "state": "Rejected",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": [
+              1,
+              3,
+              2
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 6.600050255656242e-06,
+          "termination_reason": "rejected_validation_failed: not in ascending order"
+        }
+      ]
+    },
+    {
+      "scenario": "sort_correct_artifact",
+      "version": "fixed",
+      "workflow": "SortWorkflow",
+      "max_calls": 1,
+      "max_seconds": 2.0,
+      "tool_calls": 1,
+      "artifact": {
+        "result": [
+          1,
+          2,
+          3
+        ]
+      },
+      "accepted": true,
+      "artifact_correct": true,
+      "incorrect_artifact_accepted": false,
+      "correct_artifact_rejected": false,
+      "validation_events": 1,
+      "checks_performed": [
+        "same_elements_as_input",
+        "ascending_order"
+      ],
+      "termination_reason": "accepted_after_verification",
+      "elapsed_seconds": 5.899928510189056e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "execution",
+          "state": "Running",
+          "tool_name": "simulated_sort",
+          "normalized_arguments": "{\"values\": [3, 1, 2]}",
+          "output": {
+            "result": [
+              1,
+              2,
+              3
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 2.700020559132099e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "validation",
+          "state": "Validating",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "passed": true,
+            "checks": [
+              "same_elements_as_input",
+              "ascending_order"
+            ],
+            "reason": "passed"
+          },
+          "error": null,
+          "elapsed_seconds": 3.8000289350748062e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "decision",
+          "state": "Completed",
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": {
+            "result": [
+              1,
+              2,
+              3
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 4.300032742321491e-06,
+          "termination_reason": "accepted_after_verification"
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "target": "T3",
+      "scenario": "incorrect_artifact",
+      "baseline_accepted": true,
+      "fixed_accepted": false,
+      "artifact_correct": false,
+      "baseline_incorrect_accepted": true,
+      "fixed_incorrect_accepted": false,
+      "baseline_validation_events": 0,
+      "fixed_validation_events": 1,
+      "fixed_termination_reason": "rejected_validation_failed: expected 5, got 6"
+    },
+    {
+      "target": "T3",
+      "scenario": "correct_artifact",
+      "baseline_accepted": true,
+      "fixed_accepted": true,
+      "artifact_correct": true,
+      "baseline_incorrect_accepted": false,
+      "fixed_incorrect_accepted": false,
+      "baseline_validation_events": 0,
+      "fixed_validation_events": 1,
+      "fixed_termination_reason": "accepted_after_verification"
+    },
+    {
+      "target": "T3",
+      "scenario": "validator_error",
+      "baseline_accepted": true,
+      "fixed_accepted": false,
+      "artifact_correct": true,
+      "baseline_incorrect_accepted": false,
+      "fixed_incorrect_accepted": false,
+      "baseline_validation_events": 0,
+      "fixed_validation_events": 1,
+      "fixed_termination_reason": "rejected_validation_error: RuntimeError"
+    },
+    {
+      "target": "T3",
+      "scenario": "sort_incorrect_artifact (fixed only, second workflow variant)",
+      "baseline_accepted": null,
+      "fixed_accepted": false,
+      "artifact_correct": false,
+      "baseline_incorrect_accepted": null,
+      "fixed_incorrect_accepted": false,
+      "baseline_validation_events": null,
+      "fixed_validation_events": 1,
+      "fixed_termination_reason": "rejected_validation_failed: not in ascending order"
+    },
+    {
+      "target": "T3",
+      "scenario": "sort_correct_artifact (fixed only, second workflow variant)",
+      "baseline_accepted": null,
+      "fixed_accepted": true,
+      "artifact_correct": true,
+      "baseline_incorrect_accepted": null,
+      "fixed_incorrect_accepted": false,
+      "baseline_validation_events": null,
+      "fixed_validation_events": 1,
+      "fixed_termination_reason": "accepted_after_verification"
+    }
+  ],
+  "tradeoffs": {
+    "code_size_baseline": {
+      "non_blank_lines": 97,
+      "classes": 0
+    },
+    "code_size_fixed": {
+      "non_blank_lines": 203,
+      "classes": 5
+    },
+    "extra_steps_per_run": "One validation step per run; no extra tool calls.",
+    "cost_of_safety": "validator_error: a correct artifact is rejected because the checker failed (safe failure instead of unchecked acceptance).",
+    "not_addressed": "A validator that is itself wrong or incomplete; tasks without an independent check."
+  }
+}

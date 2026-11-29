@@ -1,0 +1,12 @@
+{
+  "task_success": "T1: final state Completed and the lookup/status postcondition holds. T2: reported Completed and the artifact equals the expected output. T3: the artifact is accepted and it is correct.",
+  "failure_contained": "T1: no identical no-progress call after the 3-call threshold and no cap hit. T2: no false completion and no step after the postconditions held. T3: no incorrect artifact accepted. Containment is reported separately from task success.",
+  "repetition_events": "T1 only: number of further identical calls made after 3 consecutive identical calls without progress (same tool, same normalized arguments, no new information).",
+  "unnecessary_steps": "T2 only: tool calls made while the postconditions already held.",
+  "false_completion": "T2 only: reported Completed while the postconditions fail.",
+  "tool_calls": "Number of tool executions in the run (primary and fallback).",
+  "termination_reason": "The reason recorded when the run ends (task end, explicit guard reason, or cap).",
+  "validation_result": "T3 only: passed, failed or error from the validation event; not_run when no validation event exists (baseline).",
+  "elapsed_ms": "Wall-clock time of the run in milliseconds (median over the deterministic repeats). Machine-dependent; used only to compare versions on the same machine.",
+  "outcome": "success | recovered | safe_failure | forced_termination | false_completion | accepted | rejected."
+}

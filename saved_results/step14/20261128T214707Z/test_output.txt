@@ -1,0 +1,20 @@
+test_chain_of_responsibility_structure (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_chain_of_responsibility_structure) ... ok
+test_conditions_match_baseline (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_conditions_match_baseline) ... ok
+test_expected_outcomes (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_expected_outcomes) ... ok
+test_legitimate_repeats_with_progress_not_blocked (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_legitimate_repeats_with_progress_not_blocked) ... ok
+test_normal_and_transient_success_preserved (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_normal_and_transient_success_preserved) ... ok
+test_persistent_fault_contained_without_cap (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_persistent_fault_contained_without_cap) ... ok
+test_terminal_states_reject_work (tests.test_step13_fixed_demos.T1RepetitionFixedTests.test_terminal_states_reject_work) ... ok
+test_expected_outcomes (tests.test_step13_fixed_demos.T2TerminationFixedTests.test_expected_outcomes) ... ok
+test_no_false_completion_and_no_extra_work (tests.test_step13_fixed_demos.T2TerminationFixedTests.test_no_false_completion_and_no_extra_work) ... ok
+test_stale_flag_ignored (tests.test_step13_fixed_demos.T2TerminationFixedTests.test_stale_flag_ignored) ... ok
+test_state_classes_control_behaviour (tests.test_step13_fixed_demos.T2TerminationFixedTests.test_state_classes_control_behaviour) ... ok
+test_abstract_steps_required (tests.test_step13_fixed_demos.T3VerificationFixedTests.test_abstract_steps_required) ... ok
+test_expected_outcomes (tests.test_step13_fixed_demos.T3VerificationFixedTests.test_expected_outcomes) ... ok
+test_incorrect_artifacts_never_accepted (tests.test_step13_fixed_demos.T3VerificationFixedTests.test_incorrect_artifacts_never_accepted) ... ok
+test_template_method_not_overridden (tests.test_step13_fixed_demos.T3VerificationFixedTests.test_template_method_not_overridden) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.009s
+
+OK

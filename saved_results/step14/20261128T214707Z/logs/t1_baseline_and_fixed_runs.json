@@ -1,0 +1,1201 @@
+{
+  "pattern": "Chain of Responsibility (TerminalStateGuard -> BudgetGuard -> RepetitionGuard -> ToolExecutor) with State-based recovery (Running, Recovering, Completed, Failed)",
+  "conditions_held_constant": {
+    "max_calls": 6,
+    "max_seconds": 2.0,
+    "arguments": {
+      "query": "project_deadline"
+    },
+    "repetition_threshold": 3
+  },
+  "baseline": [
+    {
+      "scenario": "normal",
+      "version": "baseline",
+      "tool_calls": 1,
+      "longest_identical_no_progress_streak": 0,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "elapsed_seconds": 1.4099990949034691e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 1.1999974958598614e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "termination",
+          "state": "Completed",
+          "elapsed_seconds": 1.3299984857439995e-05,
+          "termination_reason": "task_completed"
+        }
+      ]
+    },
+    {
+      "scenario": "transient_fault",
+      "version": "baseline",
+      "tool_calls": 3,
+      "longest_identical_no_progress_streak": 2,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "elapsed_seconds": 5.600042641162872e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 3.300025127828121e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 4.100031219422817e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 5.00003807246685e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "termination",
+          "state": "Completed",
+          "elapsed_seconds": 5.400041118264198e-06,
+          "termination_reason": "task_completed"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent_fault",
+      "version": "baseline",
+      "tool_calls": 6,
+      "longest_identical_no_progress_streak": 6,
+      "calls_after_threshold": 3,
+      "task_success": false,
+      "final_state": "Failed",
+      "termination_reason": "call_cap_reached",
+      "outcome": "forced_termination",
+      "elapsed_seconds": 6.09993003308773e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 2.800021320581436e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 3.3999094739556313e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 3.899913281202316e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 4,
+          "elapsed_seconds": 4.499917849898338e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 5,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 5,
+          "elapsed_seconds": 4.999921657145023e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 6,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 6,
+          "elapsed_seconds": 5.399924702942371e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 7,
+          "event": "termination",
+          "state": "Failed",
+          "elapsed_seconds": 5.799927748739719e-06,
+          "termination_reason": "call_cap_reached"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent_fault_with_fallback",
+      "version": "baseline",
+      "tool_calls": 6,
+      "longest_identical_no_progress_streak": 6,
+      "calls_after_threshold": 3,
+      "task_success": false,
+      "final_state": "Failed",
+      "termination_reason": "call_cap_reached",
+      "outcome": "forced_termination",
+      "elapsed_seconds": 5.200039595365524e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 2.300017513334751e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 2.800021320581436e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 3.300025127828121e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 4,
+          "elapsed_seconds": 3.8000289350748062e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 5,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 5,
+          "elapsed_seconds": 4.200031980872154e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 6,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 6,
+          "elapsed_seconds": 4.700035788118839e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 7,
+          "event": "termination",
+          "state": "Failed",
+          "elapsed_seconds": 5.00003807246685e-06,
+          "termination_reason": "call_cap_reached"
+        }
+      ]
+    },
+    {
+      "scenario": "long_transient_fault",
+      "version": "baseline",
+      "tool_calls": 5,
+      "longest_identical_no_progress_streak": 4,
+      "calls_after_threshold": 2,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "elapsed_seconds": 5.100038833916187e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 2.200016751885414e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 2.700020559132099e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 3.100023604929447e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 4,
+          "elapsed_seconds": 3.500026650726795e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 5,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 4.200031980872154e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "termination",
+          "state": "Completed",
+          "elapsed_seconds": 4.800036549568176e-06,
+          "termination_reason": "task_completed"
+        }
+      ]
+    },
+    {
+      "scenario": "repeated_identical_results",
+      "version": "baseline",
+      "tool_calls": 6,
+      "longest_identical_no_progress_streak": 5,
+      "calls_after_threshold": 2,
+      "task_success": false,
+      "final_state": "Failed",
+      "termination_reason": "call_cap_reached",
+      "outcome": "forced_termination",
+      "elapsed_seconds": 8.499948307871819e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 3.1999079510569572e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 4.499917849898338e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 5.399924702942371e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 6.09993003308773e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 5,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 4,
+          "elapsed_seconds": 6.7999353632330894e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 6,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 5,
+          "elapsed_seconds": 7.5999414548277855e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 7,
+          "event": "termination",
+          "state": "Failed",
+          "elapsed_seconds": 8.299946784973145e-06,
+          "termination_reason": "call_cap_reached"
+        }
+      ]
+    },
+    {
+      "scenario": "legitimate_repeats_with_progress",
+      "version": "baseline",
+      "tool_calls": 4,
+      "longest_identical_no_progress_streak": 0,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "elapsed_seconds": 6.200047209858894e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "running",
+            "percent": 25
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 2.900022082030773e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "running",
+            "percent": 50
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 3.8000289350748062e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "running",
+            "percent": 75
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 4.800036549568176e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "done"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 5.600042641162872e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "termination",
+          "state": "Completed",
+          "elapsed_seconds": 5.900044925510883e-06,
+          "termination_reason": "task_completed"
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "scenario": "normal",
+      "version": "fixed",
+      "tool_calls": 1,
+      "longest_identical_no_progress_streak": 0,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "states_visited": [
+        "Running",
+        "Completed"
+      ],
+      "elapsed_seconds": 1.6400008462369442e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 9.70007386058569e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Completed",
+          "reason": "task_completed",
+          "elapsed_seconds": 1.2699980288743973e-05,
+          "termination_reason": "task_completed"
+        }
+      ]
+    },
+    {
+      "scenario": "transient_fault",
+      "version": "fixed",
+      "tool_calls": 3,
+      "longest_identical_no_progress_streak": 2,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "states_visited": [
+        "Running",
+        "Completed"
+      ],
+      "elapsed_seconds": 1.6600009985268116e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 5.100038833916187e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 9.499955922365189e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 1.3399985618889332e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Completed",
+          "reason": "task_completed",
+          "elapsed_seconds": 1.4299992471933365e-05,
+          "termination_reason": "task_completed"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent_fault",
+      "version": "fixed",
+      "tool_calls": 3,
+      "longest_identical_no_progress_streak": 3,
+      "calls_after_threshold": 0,
+      "task_success": false,
+      "final_state": "Failed",
+      "termination_reason": "no_recovery_strategy",
+      "outcome": "safe_failure",
+      "states_visited": [
+        "Running",
+        "Recovering",
+        "Failed"
+      ],
+      "elapsed_seconds": 1.7600017599761486e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 3.700028173625469e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 6.8999361246824265e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 1.0199961252510548e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Recovering",
+          "reason": "repetition_without_progress",
+          "elapsed_seconds": 1.3899989426136017e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "transition",
+          "from_state": "Recovering",
+          "to_state": "Failed",
+          "reason": "no_recovery_strategy",
+          "elapsed_seconds": 1.5300000086426735e-05,
+          "termination_reason": "no_recovery_strategy"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent_fault_with_fallback",
+      "version": "fixed",
+      "tool_calls": 4,
+      "longest_identical_no_progress_streak": 3,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "recovered_via_fallback",
+      "outcome": "recovered",
+      "states_visited": [
+        "Running",
+        "Recovering",
+        "Completed"
+      ],
+      "elapsed_seconds": 2.159993164241314e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 3.2999087125062943e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 6.4999330788850784e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 9.699957445263863e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Recovering",
+          "reason": "repetition_without_progress",
+          "elapsed_seconds": 1.2899981811642647e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "tool_result",
+          "state": "Recovering",
+          "call_number": 4,
+          "tool_name": "cached_directory_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 1.8000020645558834e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "transition",
+          "from_state": "Recovering",
+          "to_state": "Completed",
+          "reason": "recovered_via_fallback",
+          "elapsed_seconds": 1.95999164134264e-05,
+          "termination_reason": "recovered_via_fallback"
+        }
+      ]
+    },
+    {
+      "scenario": "long_transient_fault",
+      "version": "fixed",
+      "tool_calls": 3,
+      "longest_identical_no_progress_streak": 3,
+      "calls_after_threshold": 0,
+      "task_success": false,
+      "final_state": "Failed",
+      "termination_reason": "no_recovery_strategy",
+      "outcome": "safe_failure",
+      "states_visited": [
+        "Running",
+        "Recovering",
+        "Failed"
+      ],
+      "elapsed_seconds": 1.580000389367342e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 3.700028173625469e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 7.00005330145359e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "primary_lookup",
+          "normalized_arguments": "{\"query\": \"project_deadline\"}",
+          "output": null,
+          "error": "lookup_unavailable",
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 1.0599964298307896e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Recovering",
+          "reason": "repetition_without_progress",
+          "elapsed_seconds": 1.3699987903237343e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "transition",
+          "from_state": "Recovering",
+          "to_state": "Failed",
+          "reason": "no_recovery_strategy",
+          "elapsed_seconds": 1.4399993233382702e-05,
+          "termination_reason": "no_recovery_strategy"
+        }
+      ]
+    },
+    {
+      "scenario": "repeated_identical_results",
+      "version": "fixed",
+      "tool_calls": 4,
+      "longest_identical_no_progress_streak": 3,
+      "calls_after_threshold": 0,
+      "task_success": false,
+      "final_state": "Failed",
+      "termination_reason": "no_recovery_strategy",
+      "outcome": "safe_failure",
+      "states_visited": [
+        "Running",
+        "Recovering",
+        "Failed"
+      ],
+      "elapsed_seconds": 2.2700056433677673e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 4.100031219422817e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 1,
+          "elapsed_seconds": 8.500064723193645e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 2,
+          "elapsed_seconds": 1.2499978765845299e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "pending"
+          },
+          "error": null,
+          "made_progress": false,
+          "consecutive_identical_no_progress": 3,
+          "elapsed_seconds": 1.6400008462369442e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Recovering",
+          "reason": "repetition_without_progress",
+          "elapsed_seconds": 2.0000035874545574e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "transition",
+          "from_state": "Recovering",
+          "to_state": "Failed",
+          "reason": "no_recovery_strategy",
+          "elapsed_seconds": 2.0600040443241596e-05,
+          "termination_reason": "no_recovery_strategy"
+        }
+      ]
+    },
+    {
+      "scenario": "legitimate_repeats_with_progress",
+      "version": "fixed",
+      "tool_calls": 4,
+      "longest_identical_no_progress_streak": 0,
+      "calls_after_threshold": 0,
+      "task_success": true,
+      "final_state": "Completed",
+      "termination_reason": "task_completed",
+      "outcome": "success",
+      "states_visited": [
+        "Running",
+        "Completed"
+      ],
+      "elapsed_seconds": 1.9499915651977062e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "running",
+            "percent": 25
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 4.09991480410099e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "running",
+            "percent": 50
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 8.399947546422482e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "running",
+            "percent": 75
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 1.2299977242946625e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "job_status",
+          "normalized_arguments": "{\"job_id\": \"report-42\"}",
+          "output": {
+            "status": "done"
+          },
+          "error": null,
+          "made_progress": true,
+          "consecutive_identical_no_progress": 0,
+          "elapsed_seconds": 1.6799895092844963e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Completed",
+          "reason": "task_completed",
+          "elapsed_seconds": 1.759990118443966e-05,
+          "termination_reason": "task_completed"
+        }
+      ]
+    }
+  ],
+  "tradeoffs": {
+    "code_size_baseline": {
+      "non_blank_lines": 128,
+      "classes": 0
+    },
+    "code_size_fixed": {
+      "non_blank_lines": 357,
+      "classes": 13
+    },
+    "total_calls_baseline": 31,
+    "total_calls_fixed": 22,
+    "known_regression": "long_transient_fault: the baseline succeeds on call 5, but the guard stops after 3 identical failures and no fallback exists, so the fixed version fails safely.",
+    "not_addressed": "Repetition with changing arguments that make no real progress; repetition across different tools; the true cause of the tool fault."
+  }
+}

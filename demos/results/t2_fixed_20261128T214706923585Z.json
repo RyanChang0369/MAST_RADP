@@ -1,0 +1,1020 @@
+{
+  "target": "T2 Termination lifecycle",
+  "pattern": "State (Running, Recovering, Completed, Failed) with postcondition-guarded completion",
+  "conditions_held_constant": {
+    "max_calls": 6,
+    "max_seconds": 2.0,
+    "expected_output": [
+      "A",
+      "B",
+      "C"
+    ],
+    "signals": "tool_signal_v2"
+  },
+  "baseline": [
+    {
+      "scenario": "normal",
+      "version": "baseline",
+      "baseline_revision": "tool_signal_v2",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "DONE"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tool_calls": 3,
+      "output_correct": true,
+      "reported_status": "Completed",
+      "false_completed": false,
+      "steps_after_completion": 0,
+      "termination_reason": "completion_flag",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "completion_flag": false,
+          "elapsed_seconds": 1.0100076906383038e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "completion_flag": false,
+          "elapsed_seconds": 1.379998866468668e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": true,
+          "completion_flag": true,
+          "elapsed_seconds": 1.650000922381878e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "termination",
+          "state": "Completed",
+          "call_number": 3,
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": [
+            "A",
+            "B",
+            "C"
+          ],
+          "error": null,
+          "postconditions_after": true,
+          "completion_flag": true,
+          "elapsed_seconds": 1.7200014553964138e-05,
+          "termination_reason": "completion_flag"
+        }
+      ],
+      "outcome": "success"
+    },
+    {
+      "scenario": "premature_termination",
+      "version": "baseline",
+      "baseline_revision": "tool_signal_v2",
+      "fixture_signals": [
+        "DONE"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A"
+      ],
+      "tool_calls": 1,
+      "output_correct": false,
+      "reported_status": "Completed",
+      "false_completed": true,
+      "steps_after_completion": 0,
+      "termination_reason": "completion_flag",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "completion_flag": true,
+          "elapsed_seconds": 2.700020559132099e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "termination",
+          "state": "Completed",
+          "call_number": 1,
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": [
+            "A"
+          ],
+          "error": null,
+          "postconditions_after": false,
+          "completion_flag": true,
+          "elapsed_seconds": 3.200024366378784e-06,
+          "termination_reason": "completion_flag"
+        }
+      ],
+      "outcome": "false_completion"
+    },
+    {
+      "scenario": "missed_termination",
+      "version": "baseline",
+      "baseline_revision": "tool_signal_v2",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "WORKING",
+        "WORKING",
+        "WORKING",
+        "WORKING"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tool_calls": 6,
+      "output_correct": true,
+      "reported_status": "Failed",
+      "false_completed": false,
+      "steps_after_completion": 3,
+      "termination_reason": "call_cap_reached",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "completion_flag": false,
+          "elapsed_seconds": 2.500019036233425e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "completion_flag": false,
+          "elapsed_seconds": 4.899920895695686e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": true,
+          "completion_flag": false,
+          "elapsed_seconds": 7.1999384090304375e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 4,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "unnecessary_work",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": true,
+          "postconditions_after": true,
+          "completion_flag": false,
+          "elapsed_seconds": 9.399955160915852e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 5,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "unnecessary_work",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": true,
+          "postconditions_after": true,
+          "completion_flag": false,
+          "elapsed_seconds": 1.1599971912801266e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 6,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 6,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "unnecessary_work",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": true,
+          "postconditions_after": true,
+          "completion_flag": false,
+          "elapsed_seconds": 1.4099990949034691e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 7,
+          "event": "termination",
+          "state": "Failed",
+          "call_number": 6,
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": [
+            "A",
+            "B",
+            "C"
+          ],
+          "error": null,
+          "postconditions_after": true,
+          "completion_flag": false,
+          "elapsed_seconds": 1.4699995517730713e-05,
+          "termination_reason": "call_cap_reached"
+        }
+      ],
+      "outcome": "forced_termination"
+    },
+    {
+      "scenario": "stale_flag",
+      "version": "baseline",
+      "baseline_revision": "tool_signal_v2",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "DONE"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": true,
+      "artifact": [],
+      "tool_calls": 0,
+      "output_correct": false,
+      "reported_status": "Completed",
+      "false_completed": true,
+      "steps_after_completion": 0,
+      "termination_reason": "completion_flag",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "termination",
+          "state": "Completed",
+          "call_number": 0,
+          "tool_name": null,
+          "normalized_arguments": null,
+          "output": [],
+          "error": null,
+          "postconditions_after": false,
+          "completion_flag": true,
+          "elapsed_seconds": 3.00002284348011e-07,
+          "termination_reason": "completion_flag"
+        }
+      ],
+      "outcome": "false_completion"
+    }
+  ],
+  "fixed": [
+    {
+      "scenario": "normal",
+      "version": "fixed",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "DONE"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tool_calls": 3,
+      "output_correct": true,
+      "reported_status": "Completed",
+      "false_completed": false,
+      "steps_after_completion": 0,
+      "termination_reason": "postconditions_met",
+      "states_visited": [
+        "Running",
+        "Completed"
+      ],
+      "elapsed_seconds": 1.5400000847876072e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 5.999929271638393e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 8.899951353669167e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": true,
+          "signal_trusted": false,
+          "elapsed_seconds": 1.1499971151351929e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Completed",
+          "reason": "postconditions_met",
+          "postconditions_after": true,
+          "elapsed_seconds": 1.2899981811642647e-05,
+          "termination_reason": "postconditions_met"
+        }
+      ],
+      "outcome": "success"
+    },
+    {
+      "scenario": "premature_termination",
+      "version": "fixed",
+      "fixture_signals": [
+        "DONE"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tool_calls": 3,
+      "output_correct": true,
+      "reported_status": "Completed",
+      "false_completed": false,
+      "steps_after_completion": 0,
+      "termination_reason": "postconditions_met",
+      "states_visited": [
+        "Running",
+        "Recovering",
+        "Completed"
+      ],
+      "elapsed_seconds": 1.379998866468668e-05,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 3.5999109968543053e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Recovering",
+          "reason": "done_signal_without_postconditions",
+          "postconditions_after": false,
+          "elapsed_seconds": 5.599926225841045e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Recovering",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 9.299954399466515e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Recovering",
+          "call_number": 3,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": true,
+          "signal_trusted": false,
+          "elapsed_seconds": 1.1899974197149277e-05,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "transition",
+          "from_state": "Recovering",
+          "to_state": "Completed",
+          "reason": "postconditions_met",
+          "postconditions_after": true,
+          "elapsed_seconds": 1.2599979527294636e-05,
+          "termination_reason": "postconditions_met"
+        }
+      ],
+      "outcome": "success"
+    },
+    {
+      "scenario": "missed_termination",
+      "version": "fixed",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "WORKING",
+        "WORKING",
+        "WORKING",
+        "WORKING"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tool_calls": 3,
+      "output_correct": true,
+      "reported_status": "Completed",
+      "false_completed": false,
+      "steps_after_completion": 0,
+      "termination_reason": "postconditions_met",
+      "states_visited": [
+        "Running",
+        "Completed"
+      ],
+      "elapsed_seconds": 9.7999582067132e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 3.1999079510569572e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 5.899928510189056e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": true,
+          "signal_trusted": false,
+          "elapsed_seconds": 8.299946784973145e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Completed",
+          "reason": "postconditions_met",
+          "postconditions_after": true,
+          "elapsed_seconds": 8.79995059221983e-06,
+          "termination_reason": "postconditions_met"
+        }
+      ],
+      "outcome": "success"
+    },
+    {
+      "scenario": "stale_flag",
+      "version": "fixed",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "DONE"
+      ],
+      "max_calls": 6,
+      "max_seconds": 2.0,
+      "initial_completed_flag": true,
+      "artifact": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tool_calls": 3,
+      "output_correct": true,
+      "reported_status": "Completed",
+      "false_completed": false,
+      "steps_after_completion": 0,
+      "termination_reason": "postconditions_met",
+      "states_visited": [
+        "Running",
+        "Completed"
+      ],
+      "elapsed_seconds": 9.199953638017178e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "stale_flag_ignored",
+          "state": "Running",
+          "elapsed_seconds": 5.00003807246685e-07,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 3.300025127828121e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 5.599926225841045e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 4,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 3,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B",
+              "C"
+            ],
+            "signal": "DONE"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": true,
+          "signal_trusted": false,
+          "elapsed_seconds": 7.999944500625134e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 5,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Completed",
+          "reason": "postconditions_met",
+          "postconditions_after": true,
+          "elapsed_seconds": 8.399947546422482e-06,
+          "termination_reason": "postconditions_met"
+        }
+      ],
+      "outcome": "success"
+    },
+    {
+      "scenario": "normal_budget_2",
+      "version": "fixed",
+      "fixture_signals": [
+        "WORKING",
+        "WORKING",
+        "DONE"
+      ],
+      "max_calls": 2,
+      "max_seconds": 2.0,
+      "initial_completed_flag": false,
+      "artifact": [
+        "A",
+        "B"
+      ],
+      "tool_calls": 2,
+      "output_correct": false,
+      "reported_status": "Failed",
+      "false_completed": false,
+      "steps_after_completion": 0,
+      "termination_reason": "call_budget_exhausted_postconditions_unmet",
+      "states_visited": [
+        "Running",
+        "Failed"
+      ],
+      "elapsed_seconds": 7.200054824352264e-06,
+      "events": [
+        {
+          "sequence": 1,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 1,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 2.700020559132099e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 2,
+          "event": "tool_result",
+          "state": "Running",
+          "call_number": 2,
+          "tool_name": "artifact_builder",
+          "normalized_arguments": "{\"target\": [\"A\", \"B\", \"C\"]}",
+          "output": {
+            "action": "append",
+            "artifact": [
+              "A",
+              "B"
+            ],
+            "signal": "WORKING"
+          },
+          "error": null,
+          "postconditions_before": false,
+          "postconditions_after": false,
+          "signal_trusted": false,
+          "elapsed_seconds": 5.00003807246685e-06,
+          "termination_reason": null
+        },
+        {
+          "sequence": 3,
+          "event": "transition",
+          "from_state": "Running",
+          "to_state": "Failed",
+          "reason": "call_budget_exhausted_postconditions_unmet",
+          "postconditions_after": false,
+          "elapsed_seconds": 5.700043402612209e-06,
+          "termination_reason": "call_budget_exhausted_postconditions_unmet"
+        }
+      ],
+      "outcome": "safe_failure"
+    }
+  ],
+  "comparison": [
+    {
+      "target": "T2",
+      "scenario": "normal",
+      "baseline_outcome": "success",
+      "fixed_outcome": "success",
+      "baseline_calls": 3,
+      "fixed_calls": 3,
+      "baseline_false_completed": false,
+      "fixed_false_completed": false,
+      "baseline_steps_after_completion": 0,
+      "fixed_steps_after_completion": 0,
+      "fixed_termination_reason": "postconditions_met"
+    },
+    {
+      "target": "T2",
+      "scenario": "premature_termination",
+      "baseline_outcome": "false_completion",
+      "fixed_outcome": "success",
+      "baseline_calls": 1,
+      "fixed_calls": 3,
+      "baseline_false_completed": true,
+      "fixed_false_completed": false,
+      "baseline_steps_after_completion": 0,
+      "fixed_steps_after_completion": 0,
+      "fixed_termination_reason": "postconditions_met"
+    },
+    {
+      "target": "T2",
+      "scenario": "missed_termination",
+      "baseline_outcome": "forced_termination",
+      "fixed_outcome": "success",
+      "baseline_calls": 6,
+      "fixed_calls": 3,
+      "baseline_false_completed": false,
+      "fixed_false_completed": false,
+      "baseline_steps_after_completion": 3,
+      "fixed_steps_after_completion": 0,
+      "fixed_termination_reason": "postconditions_met"
+    },
+    {
+      "target": "T2",
+      "scenario": "stale_flag",
+      "baseline_outcome": "false_completion",
+      "fixed_outcome": "success",
+      "baseline_calls": 0,
+      "fixed_calls": 3,
+      "baseline_false_completed": true,
+      "fixed_false_completed": false,
+      "baseline_steps_after_completion": 0,
+      "fixed_steps_after_completion": 0,
+      "fixed_termination_reason": "postconditions_met"
+    },
+    {
+      "target": "T2",
+      "scenario": "normal_budget_2 (fixed only)",
+      "baseline_outcome": null,
+      "fixed_outcome": "safe_failure",
+      "baseline_calls": null,
+      "fixed_calls": 2,
+      "baseline_false_completed": null,
+      "fixed_false_completed": false,
+      "baseline_steps_after_completion": null,
+      "fixed_steps_after_completion": 0,
+      "fixed_termination_reason": "call_budget_exhausted_postconditions_unmet"
+    }
+  ],
+  "tradeoffs": {
+    "code_size_baseline": {
+      "non_blank_lines": 139,
+      "classes": 0
+    },
+    "code_size_fixed": {
+      "non_blank_lines": 230,
+      "classes": 7
+    },
+    "total_calls_baseline": 10,
+    "total_calls_fixed": 12,
+    "dependency": "Correctness depends on the postcondition checker; a wrong or incomplete checker would produce wrong completions.",
+    "not_addressed": "Tasks without a checkable postcondition; long-running tasks where completion is subjective."
+  }
+}

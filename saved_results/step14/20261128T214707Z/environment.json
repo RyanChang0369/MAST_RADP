@@ -1,0 +1,24 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "git_branch": "ahmad/classifier-full-run",
+  "git_commit": "3b3a8d56d426e7ad9679a6a098a723e11369b50a",
+  "dependencies": "Python standard library only (pandas is used only for display in the notebook).",
+  "file_sha256": {
+    "demos/t1_repetition_baseline.py": "343a4c080820794b693ead784f08fc60463b11cb7a67bcfa56d926a12e6cc21f",
+    "demos/t1_repetition_fixed.py": "df6f3cf4c7154cc7d1a400fed5a1ff31e95f80f0fffe3c66f2f7969fb44dbae3",
+    "demos/t2_termination_baseline.py": "2f6ca6aa6c06c72a7905a8d69d8994daaebf93cdf153f91dfb4b894459dfe53d",
+    "demos/t2_termination_fixed.py": "a6cf08dfba4477c2ee910b6cf7ad44f85b5a2ef20f408569f90a34cd1f1e9710",
+    "demos/t3_verification_baseline.py": "b22af72ca9914f15d3bdd94c3005ff3bab46bcb707ba84a641dccc321df58829",
+    "demos/t3_verification_fixed.py": "7088c45f7fb626983bf9a0a39026ce8e24c5dd5b05c29b06a707862863de2e21",
+    "demos/step14_run_outcomes.py": "f6f3ef48fcfa70b79106f5911b81629cb96a7ef2b963bb66630dc6241df5b7a6"
+  },
+  "network_or_api_calls": false,
+  "randomness": false,
+  "deterministic_repeats": 3,
+  "deterministic": {
+    "T1": true,
+    "T2": true,
+    "T3": true
+  }
+}
