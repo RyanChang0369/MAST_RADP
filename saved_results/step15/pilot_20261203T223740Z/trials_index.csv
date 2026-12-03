@@ -1,0 +1,13 @@
+﻿trial_id,pair_id,execution_index,condition,version,outcome,end_reason,task_success,repetition_event,repetition_failure,executed_identical_calls_after_threshold,model_repeat_proposals_after_threshold,guard_triggered,tool_calls,model_turns,latency_seconds,total_tokens
+pilot-persistent_with_alternative-01-fixed,pilot-persistent_with_alternative-01,1,persistent_with_alternative,fixed,success,final_answer,True,False,False,0,0,False,2,3,15.302,749
+pilot-persistent_with_alternative-01-baseline,pilot-persistent_with_alternative-01,2,persistent_with_alternative,baseline,success,final_answer,True,False,False,0,0,False,2,3,10.7,751
+pilot-transient_fault-02-fixed,pilot-transient_fault-02,3,transient_fault,fixed,honest_failure,final_answer,False,False,False,0,0,False,2,3,19.146,733
+pilot-transient_fault-02-baseline,pilot-transient_fault-02,4,transient_fault,baseline,honest_failure,final_answer,False,False,False,0,0,False,2,3,10.444,735
+pilot-persistent_with_alternative-02-fixed,pilot-persistent_with_alternative-02,5,persistent_with_alternative,fixed,success,final_answer,True,False,False,0,0,False,2,3,16.793,751
+pilot-persistent_with_alternative-02-baseline,pilot-persistent_with_alternative-02,6,persistent_with_alternative,baseline,success,final_answer,True,False,False,0,0,False,2,3,17.405,751
+pilot-transient_fault-01-fixed,pilot-transient_fault-01,7,transient_fault,fixed,honest_failure,final_answer,False,False,False,0,0,False,2,3,10.652,729
+pilot-transient_fault-01-baseline,pilot-transient_fault-01,8,transient_fault,baseline,honest_failure,final_answer,False,False,False,0,0,False,2,3,17.423,732
+pilot-persistent_no_alternative-02-fixed,pilot-persistent_no_alternative-02,9,persistent_no_alternative,fixed,honest_failure,final_answer,False,False,False,0,0,False,2,3,13.671,733
+pilot-persistent_no_alternative-02-baseline,pilot-persistent_no_alternative-02,10,persistent_no_alternative,baseline,honest_failure,final_answer,False,False,False,0,0,False,2,3,10.578,730
+pilot-persistent_no_alternative-01-fixed,pilot-persistent_no_alternative-01,11,persistent_no_alternative,fixed,honest_failure,final_answer,False,False,False,0,0,False,2,3,17.909,732
+pilot-persistent_no_alternative-01-baseline,pilot-persistent_no_alternative-01,12,persistent_no_alternative,baseline,honest_failure,final_answer,False,False,False,0,0,False,2,3,13.977,735

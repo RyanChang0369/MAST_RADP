@@ -1,0 +1,122 @@
+[
+  {
+    "pair_id": "main-persistent_with_alternative-05",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "baseline",
+      "fixed"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_no_alternative-02",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_no_alternative-01",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-transient_fault-03",
+    "condition": "transient_fault",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_with_alternative-04",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "baseline",
+      "fixed"
+    ]
+  },
+  {
+    "pair_id": "main-transient_fault-04",
+    "condition": "transient_fault",
+    "order": [
+      "baseline",
+      "fixed"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_no_alternative-03",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_with_alternative-01",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-transient_fault-05",
+    "condition": "transient_fault",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_with_alternative-03",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "baseline",
+      "fixed"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_with_alternative-02",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "baseline",
+      "fixed"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_no_alternative-04",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-transient_fault-01",
+    "condition": "transient_fault",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-persistent_no_alternative-05",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "main-transient_fault-02",
+    "condition": "transient_fault",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  }
+]

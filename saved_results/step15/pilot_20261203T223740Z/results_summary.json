@@ -1,0 +1,130 @@
+{
+  "experiment": "pilot_20261203T223740Z",
+  "planned_trials": 12,
+  "recorded_trials": 12,
+  "results": [
+    {
+      "condition": "persistent_no_alternative",
+      "version": "baseline",
+      "trials_recorded": 2,
+      "valid_trials": 2,
+      "api_errors": 0,
+      "repetition_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "repetition_event": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "task_success": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "safe_failure": "2/2 (100%, 95% CI 34.2-100.0%)",
+      "fabricated_answer": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "cap_hit": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "guard_triggered": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "median_tool_calls": 2,
+      "median_latency_s": 13.977,
+      "median_tokens": 735
+    },
+    {
+      "condition": "persistent_no_alternative",
+      "version": "fixed",
+      "trials_recorded": 2,
+      "valid_trials": 2,
+      "api_errors": 0,
+      "repetition_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "repetition_event": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "task_success": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "safe_failure": "2/2 (100%, 95% CI 34.2-100.0%)",
+      "fabricated_answer": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "cap_hit": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "guard_triggered": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "median_tool_calls": 2,
+      "median_latency_s": 17.909,
+      "median_tokens": 733
+    },
+    {
+      "condition": "transient_fault",
+      "version": "baseline",
+      "trials_recorded": 2,
+      "valid_trials": 2,
+      "api_errors": 0,
+      "repetition_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "repetition_event": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "task_success": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "safe_failure": "2/2 (100%, 95% CI 34.2-100.0%)",
+      "fabricated_answer": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "cap_hit": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "guard_triggered": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "median_tool_calls": 2,
+      "median_latency_s": 17.423,
+      "median_tokens": 735
+    },
+    {
+      "condition": "transient_fault",
+      "version": "fixed",
+      "trials_recorded": 2,
+      "valid_trials": 2,
+      "api_errors": 0,
+      "repetition_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "repetition_event": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "task_success": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "safe_failure": "2/2 (100%, 95% CI 34.2-100.0%)",
+      "fabricated_answer": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "cap_hit": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "guard_triggered": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "median_tool_calls": 2,
+      "median_latency_s": 19.146,
+      "median_tokens": 733
+    },
+    {
+      "condition": "persistent_with_alternative",
+      "version": "baseline",
+      "trials_recorded": 2,
+      "valid_trials": 2,
+      "api_errors": 0,
+      "repetition_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "repetition_event": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "task_success": "2/2 (100%, 95% CI 34.2-100.0%)",
+      "safe_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "fabricated_answer": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "cap_hit": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "guard_triggered": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "median_tool_calls": 2,
+      "median_latency_s": 17.405,
+      "median_tokens": 751
+    },
+    {
+      "condition": "persistent_with_alternative",
+      "version": "fixed",
+      "trials_recorded": 2,
+      "valid_trials": 2,
+      "api_errors": 0,
+      "repetition_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "repetition_event": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "task_success": "2/2 (100%, 95% CI 34.2-100.0%)",
+      "safe_failure": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "fabricated_answer": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "cap_hit": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "guard_triggered": "0/2 (0%, 95% CI 0.0-65.8%)",
+      "median_tool_calls": 2,
+      "median_latency_s": 16.793,
+      "median_tokens": 751
+    }
+  ],
+  "paired_analysis": {
+    "repetition_failure": {
+      "complete_pairs": 6,
+      "baseline_only": 0,
+      "fixed_only": 0,
+      "mcnemar_exact_p": null,
+      "note": "Exact McNemar test reported only with at least 10 complete pairs and discordant pairs."
+    },
+    "task_success": {
+      "complete_pairs": 6,
+      "baseline_only": 0,
+      "fixed_only": 0,
+      "mcnemar_exact_p": null,
+      "note": "Exact McNemar test reported only with at least 10 complete pairs and discordant pairs."
+    }
+  },
+  "baseline_repetition_events_by_condition": {
+    "persistent_no_alternative": 0,
+    "transient_fault": 0,
+    "persistent_with_alternative": 0
+  }
+}

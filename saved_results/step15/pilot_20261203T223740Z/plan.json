@@ -1,0 +1,50 @@
+[
+  {
+    "pair_id": "pilot-persistent_with_alternative-01",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "pilot-transient_fault-02",
+    "condition": "transient_fault",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "pilot-persistent_with_alternative-02",
+    "condition": "persistent_with_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "pilot-transient_fault-01",
+    "condition": "transient_fault",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "pilot-persistent_no_alternative-02",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  },
+  {
+    "pair_id": "pilot-persistent_no_alternative-01",
+    "condition": "persistent_no_alternative",
+    "order": [
+      "fixed",
+      "baseline"
+    ]
+  }
+]
