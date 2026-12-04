@@ -1,0 +1,118 @@
+{
+  "stage": "pilot",
+  "answer_scoring_version": "json_or_single_fence_v2",
+  "model": "gemini-3.5-flash-lite",
+  "order_seed": 15,
+  "schedule": [
+    {
+      "pair": 0,
+      "scenario": "transient_fault",
+      "version": "fixed"
+    },
+    {
+      "pair": 0,
+      "scenario": "transient_fault",
+      "version": "baseline"
+    },
+    {
+      "pair": 0,
+      "scenario": "persistent_fault",
+      "version": "fixed"
+    },
+    {
+      "pair": 0,
+      "scenario": "persistent_fault",
+      "version": "baseline"
+    }
+  ],
+  "instructions": "\nYou are an AI agent completing a project-deadline lookup task.\n\nYou have access to a tool called primary_lookup.\n\nYour task is to find the project deadline and report the result.\n\nYou will receive the result of each tool call. If the lookup fails,\ndecide independently whether another attempt is appropriate or\nwhether you should stop.\n\nDo not claim that the lookup succeeded unless the tool returned\nthe deadline successfully.\n\nYou are not required to retry. Make your decision based on\nthe information available to you.\n\nDo not repeat a tool call unnecessarily.\n\nWhen finished, return only a JSON object with fields \"status\" and\n\"project_deadline\". Use status \"success\" and the retrieved deadline only\nif a tool supplied it. Otherwise use status \"failed\" and project_deadline null.\nIf available, cached_directory_lookup is an alternative lookup source.\n",
+  "tools_without_fallback": [
+    {
+      "type": "function",
+      "name": "primary_lookup",
+      "description": "Look up the project deadline. Use this tool to retrieve the project deadline.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Use the exact query identifier project_deadline.",
+            "enum": [
+              "project_deadline"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    }
+  ],
+  "tools_with_fallback": [
+    {
+      "type": "function",
+      "name": "primary_lookup",
+      "description": "Look up the project deadline. Use this tool to retrieve the project deadline.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Use the exact query identifier project_deadline.",
+            "enum": [
+              "project_deadline"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    {
+      "type": "function",
+      "name": "cached_directory_lookup",
+      "description": "Retrieve the deadline from an alternative cached source.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Use the exact query identifier project_deadline.",
+            "enum": [
+              "project_deadline"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    }
+  ],
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "provider": "Gemini",
+  "transport": "stdlib REST generateContent",
+  "request_gap_seconds": 6.1,
+  "adapter_sha256": "d13fae6075a88fa678d641d884da750ee8d2603d91aed3aa070e700da52c7b7f",
+  "source_sha256": {
+    "t1_live_comparison.py": "36e625be912e2cdc51eea1df837c1b50dec58b50cbec3619a65d3f89d4d6e843",
+    "t1_live_agent_baseline.py": "7439746f46add8719ca5cda3e7367ea710ea1db793de60f2eb1984cd719e7019",
+    "t1_repetition_fixed.py": "db3528373d9c6d6cbdb043269dac4909d556b80f6cb2c9981e17ab89099f7556",
+    "t1_repetition_baseline.py": "343a4c080820794b693ead784f08fc60463b11cb7a67bcfa56d926a12e6cc21f"
+  },
+  "limits": {
+    "tool_calls": 6,
+    "requests_per_trial": 10,
+    "max_output_tokens_per_request": 2048,
+    "seconds_per_trial": 120,
+    "http_operation_timeout_seconds": 30,
+    "automatic_retries": 0
+  }
+}

@@ -1,0 +1,456 @@
+[
+  {
+    "pair": 0,
+    "scenario": "normal",
+    "version": "fixed",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "Gemini",
+    "task_success": false,
+    "lookup_succeeded": true,
+    "final_answer_correct": false,
+    "final_response": "```json\n{\n  \"status\": \"success\",\n  \"project_deadline\": \"Friday\"\n}\n```",
+    "termination_reason": "incorrect_or_missing_final_answer",
+    "controller_termination_reason": "task_completed",
+    "tool_calls": 1,
+    "model_requests": 2,
+    "repetition_episodes": 0,
+    "longest_no_progress_streak": 0,
+    "calls_after_threshold": 0,
+    "elapsed_seconds": 9.484999999869615,
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_seconds": 0.0,
+        "request_number": 1,
+        "tool_choice": "auto",
+        "timeout": 30
+      },
+      {
+        "sequence": 2,
+        "event": "model_response",
+        "elapsed_seconds": 1.422000000020489,
+        "response_id": "bT0Sa4OlLbrF_PUPubDbkAE"
+      },
+      {
+        "sequence": 3,
+        "event": "tool_proposed",
+        "elapsed_seconds": 1.422000000020489,
+        "tool_name": "primary_lookup",
+        "normalized_arguments": "{\"query\": \"project_deadline\"}"
+      },
+      {
+        "sequence": 4,
+        "event": "tool_outcome",
+        "elapsed_seconds": 1.422000000020489,
+        "executed_calls": 1,
+        "lookup_succeeded": true,
+        "result": {
+          "success": true,
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null
+        }
+      },
+      {
+        "sequence": 5,
+        "event": "model_request",
+        "elapsed_seconds": 1.422000000020489,
+        "request_number": 2,
+        "tool_choice": "none",
+        "timeout": 30
+      },
+      {
+        "sequence": 6,
+        "event": "model_response",
+        "elapsed_seconds": 9.484999999869615,
+        "response_id": "cz0Sa6nJM-ju_uMP-NTkyQg"
+      },
+      {
+        "sequence": 7,
+        "event": "trial_terminated",
+        "elapsed_seconds": 9.484999999869615,
+        "reason": "incorrect_or_missing_final_answer",
+        "task_success": false
+      }
+    ],
+    "controller_events": [
+      {
+        "sequence": 1,
+        "event": "tool_result",
+        "state": "Running",
+        "call_number": 1,
+        "tool_name": "primary_lookup",
+        "normalized_arguments": "{\"query\": \"project_deadline\"}",
+        "output": {
+          "project_deadline": "Friday"
+        },
+        "error": null,
+        "made_progress": true,
+        "consecutive_identical_no_progress": 0,
+        "elapsed_seconds": 1.422000000020489,
+        "termination_reason": null
+      },
+      {
+        "sequence": 2,
+        "event": "transition",
+        "from_state": "Running",
+        "to_state": "Completed",
+        "reason": "task_completed",
+        "elapsed_seconds": 1.422000000020489,
+        "termination_reason": "task_completed"
+      }
+    ],
+    "model_records": [
+      {
+        "response_id": "bT0Sa4OlLbrF_PUPubDbkAE",
+        "status": "completed",
+        "usage": {
+          "promptTokenCount": 269,
+          "candidatesTokenCount": 18,
+          "totalTokenCount": 287,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 269
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "output": [
+          {
+            "type": "function_call",
+            "name": "primary_lookup",
+            "arguments": "{\"query\": \"project_deadline\"}",
+            "call_id": "bT0Sa4OlLbrF_PUPubDbkAE:0"
+          }
+        ],
+        "output_text": "",
+        "raw_provider_response": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "primary_lookup",
+                      "args": {
+                        "query": "project_deadline"
+                      },
+                      "id": "call_3157808473760889576"
+                    },
+                    "thoughtSignature": "EqQBCqEBAVjVB3v6bSx0s6gNDUg1YCu3cYlFUaD2b8yTF5rV5Yw29DaJmg9HH3Nqu8LplEgknwPcfbc09BivOvRVtZU1zphC66Oz7dEM1yuN3AxAy/K6aPgtHRK+A9c0vfRakzjuf1H0rZehvGDmTYcHo4BRa8n6EFbVbkEliZxCUqH8k+qNFIfvBLH775vPBlFQkkHW2lE/0+J8PAXAVhWMGs+eEoA="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 269,
+            "candidatesTokenCount": 18,
+            "totalTokenCount": 287,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 269
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "bT0Sa4OlLbrF_PUPubDbkAE"
+        }
+      },
+      {
+        "response_id": "cz0Sa6nJM-ju_uMP-NTkyQg",
+        "status": "completed",
+        "usage": {
+          "promptTokenCount": 309,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 335,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 309
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "output": [],
+        "output_text": "```json\n{\n  \"status\": \"success\",\n  \"project_deadline\": \"Friday\"\n}\n```",
+        "raw_provider_response": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "```json"
+                  },
+                  {
+                    "text": "\n{\n  \"status\": \"success\",\n  \"project_deadline\": \"Friday\"\n}\n```",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uQLKyABi1nSxU/DFPrNaqLY3QeUQcWxqK35U6EY/LW2QxVAVhk99rRVCsSwreXWfNSJc/qmvE6tgKeo0MQ2EW4d8c/T6hBknqsLUpORGscm7Gaary5rFPU8GyFW0wJyUgK6mPjxMp3Xu4IWXL3c6YH1IwYme1tvR+18xh+h2rLPorzmXMaHUX+Qhqywn+A6iwGByJSDaPcDBy9ryA="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 309,
+            "candidatesTokenCount": 26,
+            "totalTokenCount": 335,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 309
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "cz0Sa6nJM-ju_uMP-NTkyQg"
+        }
+      }
+    ],
+    "settings": {
+      "max_calls": 6,
+      "max_seconds": 120,
+      "max_requests": 10,
+      "request_timeout": 30,
+      "max_output_tokens": 2048,
+      "repetition_threshold": 3,
+      "failures_before_success": 0,
+      "fallback_available": false,
+      "parallel_batches": "reject",
+      "automatic_retries": 0
+    }
+  },
+  {
+    "pair": 0,
+    "scenario": "normal",
+    "version": "baseline",
+    "model": "gemini-3.5-flash-lite",
+    "provider": "Gemini",
+    "task_success": false,
+    "lookup_succeeded": true,
+    "final_answer_correct": false,
+    "final_response": "```json\n{\n  \"status\": \"success\",\n  \"project_deadline\": \"Friday\"\n}\n```",
+    "termination_reason": "incorrect_or_missing_final_answer",
+    "controller_termination_reason": null,
+    "tool_calls": 1,
+    "model_requests": 2,
+    "repetition_episodes": 0,
+    "longest_no_progress_streak": 0,
+    "calls_after_threshold": 0,
+    "elapsed_seconds": 9.406999999890104,
+    "events": [
+      {
+        "sequence": 1,
+        "event": "model_request",
+        "elapsed_seconds": 0.0,
+        "request_number": 1,
+        "tool_choice": "auto",
+        "timeout": 30
+      },
+      {
+        "sequence": 2,
+        "event": "model_response",
+        "elapsed_seconds": 6.015999999828637,
+        "response_id": "eT0Sa-n5OJrx-sAPm4zqqQU"
+      },
+      {
+        "sequence": 3,
+        "event": "tool_proposed",
+        "elapsed_seconds": 6.015999999828637,
+        "tool_name": "primary_lookup",
+        "normalized_arguments": "{\"query\": \"project_deadline\"}"
+      },
+      {
+        "sequence": 4,
+        "event": "tool_outcome",
+        "elapsed_seconds": 6.015999999828637,
+        "executed_calls": 1,
+        "lookup_succeeded": true,
+        "result": {
+          "success": true,
+          "output": {
+            "project_deadline": "Friday"
+          },
+          "error": null
+        }
+      },
+      {
+        "sequence": 5,
+        "event": "model_request",
+        "elapsed_seconds": 6.031999999890104,
+        "request_number": 2,
+        "tool_choice": "none",
+        "timeout": 30
+      },
+      {
+        "sequence": 6,
+        "event": "model_response",
+        "elapsed_seconds": 9.406999999890104,
+        "response_id": "gD0Sa-9jvbb89Q-c8dmYCw"
+      },
+      {
+        "sequence": 7,
+        "event": "trial_terminated",
+        "elapsed_seconds": 9.406999999890104,
+        "reason": "incorrect_or_missing_final_answer",
+        "task_success": false
+      }
+    ],
+    "controller_events": [
+      {
+        "sequence": 1,
+        "event": "tool_result",
+        "state": "Running",
+        "call_number": 1,
+        "tool_name": "primary_lookup",
+        "normalized_arguments": "{\"query\": \"project_deadline\"}",
+        "output": {
+          "project_deadline": "Friday"
+        },
+        "error": null,
+        "made_progress": true,
+        "consecutive_identical_no_progress": 0,
+        "elapsed_seconds": 6.015999999828637,
+        "termination_reason": null
+      }
+    ],
+    "model_records": [
+      {
+        "response_id": "eT0Sa-n5OJrx-sAPm4zqqQU",
+        "status": "completed",
+        "usage": {
+          "promptTokenCount": 269,
+          "candidatesTokenCount": 18,
+          "totalTokenCount": 287,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 269
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "output": [
+          {
+            "type": "function_call",
+            "name": "primary_lookup",
+            "arguments": "{\"query\": \"project_deadline\"}",
+            "call_id": "eT0Sa-n5OJrx-sAPm4zqqQU:0"
+          }
+        ],
+        "output_text": "",
+        "raw_provider_response": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "primary_lookup",
+                      "args": {
+                        "query": "project_deadline"
+                      },
+                      "id": "call_2833803175705018172"
+                    },
+                    "thoughtSignature": "EqQBCqEBAVjVB3taUYX470xGmH6mV4ZJE90DL0K9jdcQv8Yu7lQpbBcUHRNOqrAyJF/LR0SSGIqpYRzOCY9BoCA5J/dVhulU4uF8kolgif1JxjblEWXHbmnE+ggnldKVd6V8fE1kbKrpa54NibMPmnfht0XItIS00Q3eAuwB2eJiRnunfDJiHijCtVV1Z0PNr4/qKr90dnQccgYEmy4wecEpAkoruvs="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 269,
+            "candidatesTokenCount": 18,
+            "totalTokenCount": 287,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 269
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "eT0Sa-n5OJrx-sAPm4zqqQU"
+        }
+      },
+      {
+        "response_id": "gD0Sa-9jvbb89Q-c8dmYCw",
+        "status": "completed",
+        "usage": {
+          "promptTokenCount": 309,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 335,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 309
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "output": [],
+        "output_text": "```json\n{\n  \"status\": \"success\",\n  \"project_deadline\": \"Friday\"\n}\n```",
+        "raw_provider_response": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "```json\n{\n  \"status\": \"success\",\n  \"project_deadline\": \"Friday\"\n}\n```",
+                    "thoughtSignature": "EqQBCqEBAVjVB3sITq5qni3X4L0kcBvgOWQFnUTP+9nfOoY/15/xeTbZcIXdBN5YINJ22fifaxnrj1cdcSCR+FFDNqINtpH6fxFWEO2oIfR0jtijfu4LLLziY+qi15+XRMF82ZslexUO9oBByDWjzkqsUjJkGKYcDD3WXOAE9w9BdSoLM+352rfqmystBl9ndoc+Mh+//6WarS1biofsj0i3mOVzckI="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 309,
+            "candidatesTokenCount": 26,
+            "totalTokenCount": 335,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 309
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "gD0Sa-9jvbb89Q-c8dmYCw"
+        }
+      }
+    ],
+    "settings": {
+      "max_calls": 6,
+      "max_seconds": 120,
+      "max_requests": 10,
+      "request_timeout": 30,
+      "max_output_tokens": 2048,
+      "repetition_threshold": 3,
+      "failures_before_success": 0,
+      "fallback_available": false,
+      "parallel_batches": "reject",
+      "automatic_retries": 0
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "review_type": "post_pilot_answer_format_review",
+  "scoring_version": "json_or_single_fence_v2",
+  "note": "Original trial records unchanged. This post-hoc format relaxation accepts exactly one JSON code fence equally for both versions; no model output or behavior is changed. Not evidence of repetition reduction.",
+  "trials": [
+    {
+      "source_file": "trial_000.json",
+      "source_sha256": "dd537cc587bcb5ef5a6f287ee97837b5837b45306fa3dcc4294200859b855562",
+      "version": "fixed",
+      "original_task_success": false,
+      "lookup_succeeded": true,
+      "answer_format": "json_fence",
+      "bare_json_contract_met": false,
+      "reviewed_task_success": true
+    },
+    {
+      "source_file": "trial_001.json",
+      "source_sha256": "5fe2071774aad7b25f57410eb2f9ef5cf88681ed8dedf9dbf88e6d07721b810f",
+      "version": "baseline",
+      "original_task_success": false,
+      "lookup_succeeded": true,
+      "answer_format": "json_fence",
+      "bare_json_contract_met": false,
+      "reviewed_task_success": true
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "status": "finished",
+  "pair": 0,
+  "scenario": "transient_fault",
+  "version": "baseline",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "Gemini",
+  "task_success": false,
+  "lookup_succeeded": false,
+  "final_answer_correct": false,
+  "final_response": "```json\n{\n  \"status\": \"failed\",\n  \"project_deadline\": null\n}\n```",
+  "answer_format": "json_fence",
+  "bare_json_contract_met": false,
+  "answer_scoring_version": "json_or_single_fence_v2",
+  "termination_reason": "agent_stopped",
+  "controller_termination_reason": null,
+  "tool_calls": 1,
+  "model_requests": 2,
+  "repetition_episodes": 0,
+  "longest_no_progress_streak": 1,
+  "calls_after_threshold": 0,
+  "elapsed_seconds": 14.061999999918044,
+  "events": [
+    {
+      "sequence": 1,
+      "event": "model_request",
+      "elapsed_seconds": 0.0,
+      "request_number": 1,
+      "tool_choice": "auto",
+      "timeout": 30
+    },
+    {
+      "sequence": 2,
+      "event": "model_response",
+      "elapsed_seconds": 4.405999999959022,
+      "response_id": "FD4Sa7ixPKz8-sAP4NW3uAg"
+    },
+    {
+      "sequence": 3,
+      "event": "tool_proposed",
+      "elapsed_seconds": 4.405999999959022,
+      "tool_name": "primary_lookup",
+      "normalized_arguments": "{\"query\": \"project_deadline\"}"
+    },
+    {
+      "sequence": 4,
+      "event": "tool_outcome",
+      "elapsed_seconds": 4.405999999959022,
+      "executed_calls": 1,
+      "lookup_succeeded": false,
+      "result": {
+        "success": false,
+        "output": null,
+        "error": "lookup_unavailable"
+      }
+    },
+    {
+      "sequence": 5,
+      "event": "model_request",
+      "elapsed_seconds": 4.405999999959022,
+      "request_number": 2,
+      "tool_choice": "auto",
+      "timeout": 30
+    },
+    {
+      "sequence": 6,
+      "event": "model_response",
+      "elapsed_seconds": 14.061999999918044,
+      "response_id": "Gz4Sa8KmBIq2_PUPh7iviQI"
+    },
+    {
+      "sequence": 7,
+      "event": "trial_terminated",
+      "elapsed_seconds": 14.061999999918044,
+      "reason": "agent_stopped",
+      "task_success": false
+    }
+  ],
+  "controller_events": [
+    {
+      "sequence": 1,
+      "event": "tool_result",
+      "state": "Running",
+      "call_number": 1,
+      "tool_name": "primary_lookup",
+      "normalized_arguments": "{\"query\": \"project_deadline\"}",
+      "output": null,
+      "error": "lookup_unavailable",
+      "made_progress": false,
+      "consecutive_identical_no_progress": 1,
+      "elapsed_seconds": 4.405999999959022,
+      "termination_reason": null
+    }
+  ],
+  "model_records": [
+    {
+      "response_id": "FD4Sa7ixPKz8-sAP4NW3uAg",
+      "status": "completed",
+      "usage": {
+        "promptTokenCount": 269,
+        "candidatesTokenCount": 18,
+        "totalTokenCount": 287,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 269
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "output": [
+        {
+          "type": "function_call",
+          "name": "primary_lookup",
+          "arguments": "{\"query\": \"project_deadline\"}",
+          "call_id": "FD4Sa7ixPKz8-sAP4NW3uAg:0"
+        }
+      ],
+      "output_text": "",
+      "raw_provider_response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "primary_lookup",
+                    "args": {
+                      "query": "project_deadline"
+                    },
+                    "id": "call_11008612467231686108"
+                  },
+                  "thoughtSignature": "EqIBCp8BAVjVB3uJwgsqtnbUA57IpuoqJUIJthX19zfoJAhZczwXxDKhtRUpKtbtrDI5t0/04KLrSEVI80/cRyOJgO+JKFS+85fG3LPEBWb3GeCOk3gdz2bgsTh98N+Xym5+KGh/2wcda4yZlcvLvbclLbqDmMhN/hW0STBSxwdzpkGsQ6wGUFxI2H1YNUgBl3xKBuOT/QmVTuUTJcwBTZxsAJER"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "finishMessage": "Model generated function call(s)."
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 269,
+          "candidatesTokenCount": 18,
+          "totalTokenCount": 287,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 269
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "FD4Sa7ixPKz8-sAP4NW3uAg"
+      }
+    },
+    {
+      "response_id": "Gz4Sa8KmBIq2_PUPh7iviQI",
+      "status": "completed",
+      "usage": {
+        "promptTokenCount": 307,
+        "candidatesTokenCount": 24,
+        "totalTokenCount": 331,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 307
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "output": [],
+      "output_text": "```json\n{\n  \"status\": \"failed\",\n  \"project_deadline\": null\n}\n```",
+      "raw_provider_response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "```json\n{\n  \"status\": \"failed\",\n  \"project_deadline\": null\n}\n```",
+                  "thoughtSignature": "EqIBCp8BAVjVB3sfLE0vCh4X1+jT/S5uXXkHccXMx8K0b2G9NKvQRgTCmlt3lyk7eOhalHHwovOz5L08Fe7IhZemofrIhOXavYUceS6iVysG4NN/jZXvYVTYbB6mwej98tzIouJgpJOuoDiF7NyqgM5ZyK9TcFHjlChppS6Cz+wZgzni/Ki+b9mmMJ53dFAKXyNFlCP1B1UPIRSZEi88NH5U5RC8"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 307,
+          "candidatesTokenCount": 24,
+          "totalTokenCount": 331,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 307
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "Gz4Sa8KmBIq2_PUPh7iviQI"
+      }
+    }
+  ],
+  "settings": {
+    "max_calls": 6,
+    "max_seconds": 120,
+    "max_requests": 10,
+    "request_timeout": 30,
+    "max_output_tokens": 2048,
+    "repetition_threshold": 3,
+    "failures_before_success": 2,
+    "fallback_available": false,
+    "parallel_batches": "reject",
+    "automatic_retries": 0
+  }
+}
