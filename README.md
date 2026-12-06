@@ -7,6 +7,9 @@ intervention comparisons, and two separate Gemini live-agent investigations.
 The upstream research is credited below; this project does not claim authorship
 of its taxonomy, source traces or original annotation resources.
 
+Current local integration branch: `final-project`. Coordinate the remote branch
+transition before replacing or deleting the previous shared branch.
+
 ## Repository navigation
 
 | Purpose | Location |

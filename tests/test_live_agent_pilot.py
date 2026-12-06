@@ -163,8 +163,8 @@ class ComparisonTests(unittest.TestCase):
 
     def test_existing_pattern_participants_are_reused(self):
         ctx = live.LiveContext('normal', 6, 120, live.time.monotonic)
-        self.assertIsInstance(ctx, live.husna.RepetitionContext)
-        self.assertIsInstance(ctx.state, live.husna.Running)
+        self.assertIsInstance(ctx, live.repetition_control.RepetitionContext)
+        self.assertIsInstance(ctx.state, live.repetition_control.Running)
         chain = ctx.chain
         names = []
         while chain:

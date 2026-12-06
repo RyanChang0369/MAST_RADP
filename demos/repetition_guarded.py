@@ -381,7 +381,7 @@ def run_all():
     fixed_runs = [run_fixed(name, fx) for name, fx in SCENARIOS]
 
     # Holding conditions constant: the baseline control flow here must reproduce
-    # Ahmad's repetition_baseline.py results on the three shared fixtures.
+    # The original repetition_baseline.py results on the three shared fixtures.
     for name, failures in (("normal", 0), ("transient_fault", 2), ("persistent_fault", None)):
         original = baseline.run_baseline(name, failures)
         mine = next(r for r in baseline_runs if r["scenario"] == name)

@@ -8,12 +8,12 @@ The mock model's retries are programmed test inputs, not real-model evidence.
 
 ## What was reused
 
-- Simon's prompt, tool declaration, scenario specification and expected lookup
+- The prototype prompt, tool declaration, scenario specification and expected lookup
   arguments are loaded from literal assignments in his original source with
   Python AST. His OpenAI module is not imported or executed by this runner.
-- Husna's RepetitionContext, guard handlers, Running/Recovering/Completed/Failed
+- The repetition RepetitionContext, guard handlers, Running/Recovering/Completed/Failed
   states and deterministic lookup fixtures are reused directly.
-- Simon's original files and Husna's Step 13/14 files remain unchanged.
+- The contributor prototype and deterministic intervention files remain unchanged.
 - `gemini_live_adapter.py` sends REST generateContent requests using only the
   Python standard library. No new provider SDK installation is required.
 - The existing dotenv package is used only when an explicit live run starts.
@@ -34,11 +34,11 @@ key, loading .env, or calling any provider. The classifier notebook is separate.
 Baseline and fixed runs share the same instructions, tool declarations, model,
 fault schedule, six-call cap, 120-second nominal deadline, ten-model-request cap
 and 2048 max output tokens per request. A final JSON answer contract is appended
-equally to Simon's original instructions. No temperature/thinking override is
+equally to the prototype instructions. No temperature/thinking override is
 assumed; provider defaults apply and the raw modelVersion is retained.
 
 The baseline lets the model choose retries. The fixed mode routes proposed calls
-through Husna's guard chain. After three identical no-progress executions the
+through the repetition guard chain. After three identical no-progress executions the
 next identical proposal is blocked; State-based recovery tries an available
 fallback or records an explicit safe failure. Recovery is controller-driven,
 not claimed to be a spontaneous model action. An available fallback is exposed

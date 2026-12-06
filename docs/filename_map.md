@@ -47,3 +47,20 @@ The original `llm_judge_pipeline_17_cases_updated.ipynb` was briefly named
 `github_issue_classification_draft.ipynb` during cleanup. Its final current
 name is `github_issue_classification_historical.ipynb`. This intermediate
 name was not committed or pushed.
+
+## Neutral technical identifiers and local branch names
+
+See `docs/technical_name_map.csv` for the additional alias/variable cleanup.
+The current local branch is `final-project`; the previous local classifier
+branch was `ahmad/classifier-full-run`. The inactive local comparison branch
+is now `archive/reference-comparison` (formerly `ahmad/step7-grok`).
+No remote branch was renamed or deleted by the local cleanup. The upstream
+still points to the existing shared branch until a coordinated remote update.
+
+Current code aliases and reviewed-notebook variables use role-based names.
+Contributor attribution, historical notebook source/outputs, previous-name maps,
+Git commit authors and names embedded in immutable experiment provenance remain.
+The reviewed extension notebook retains literal old run/export paths where
+needed to load existing results; those are provenance identifiers rather than
+new project naming. Generated contribution packages now use
+`additional_issue_contribution` and `additional_issue_contribution.zip`.

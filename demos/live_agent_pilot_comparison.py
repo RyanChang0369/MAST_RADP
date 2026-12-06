@@ -1,6 +1,6 @@
 """Step 15 pilot runner. No API calls unless --live is explicitly supplied.
 
-Extends Simon's model-driven loop with Husna's guard/state participants.
+Extends the initial model-driven loop with the repetition guard/state participants.
 The original contributor files are not modified. Mock tests are not live evidence.
 """
 import argparse
@@ -17,10 +17,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from gemini_live_adapter import GeminiClient
 
-# Reuse Simon's static experiment specification without importing his OpenAI
+# Reuse the prototype static experiment specification without importing his OpenAI
 # module, constructing a client, loading secrets or requiring the OpenAI SDK.
-SIMON_SOURCE = Path(__file__).resolve().with_name('legacy_agent_prototype.py')
-_source_tree = ast.parse(SIMON_SOURCE.read_text(encoding='utf-8'))
+PROTOTYPE_SOURCE = Path(__file__).resolve().with_name('legacy_agent_prototype.py')
+_source_tree = ast.parse(PROTOTYPE_SOURCE.read_text(encoding='utf-8'))
 _spec = {}
 for _statement in _source_tree.body:
     if isinstance(_statement, ast.Assign):
@@ -30,18 +30,18 @@ for _statement in _source_tree.body:
             }:
                 _spec[_target.id] = ast.literal_eval(_statement.value)
 if set(_spec) != {'SCENARIOS', 'LOOKUP_ARGUMENTS', 'TOOLS', 'AGENT_INSTRUCTIONS'}:
-    raise RuntimeError("Simon's static experiment specification changed; review mapping")
-simon = SimpleNamespace(**_spec, __file__=str(SIMON_SOURCE))
-import repetition_guarded as husna
+    raise RuntimeError("Prototype experiment specification changed; review mapping")
+experiment_spec = SimpleNamespace(**_spec, __file__=str(PROTOTYPE_SOURCE))
+import repetition_guarded as repetition_control
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
     **{name: (item['failures_before_success'], False)
-       for name, item in simon.SCENARIOS.items()},
+       for name, item in experiment_spec.SCENARIOS.items()},
     'long_transient_fault': (4, False),
     'persistent_fault_with_fallback': (None, True),
 }
-INSTRUCTIONS = simon.AGENT_INSTRUCTIONS + '''
+INSTRUCTIONS = experiment_spec.AGENT_INSTRUCTIONS + '''
 When finished, return only a JSON object with fields "status" and
 "project_deadline". Use status "success" and the retrieved deadline only
 if a tool supplied it. Otherwise use status "failed" and project_deadline null.
@@ -49,27 +49,27 @@ If available, cached_directory_lookup is an alternative lookup source.
 '''
 
 
-class LiveBudgetGuard(husna.Handler):
-    """Same budget checks as Husna's guard, configured for network latency."""
+class LiveBudgetGuard(repetition_control.Handler):
+    """Same budget checks as the repetition guard, configured for network latency."""
     def handle(self, request, context):
         if context.calls >= context.max_calls:
-            return husna.Decision(False, 'call_cap_reached', type(self).__name__)
+            return repetition_control.Decision(False, 'call_cap_reached', type(self).__name__)
         if context.elapsed() >= context.max_seconds:
-            return husna.Decision(False, 'time_cap_reached', type(self).__name__)
+            return repetition_control.Decision(False, 'time_cap_reached', type(self).__name__)
         return super().handle(request, context)
 
 
-class LiveContext(husna.RepetitionContext):
+class LiveContext(repetition_control.RepetitionContext):
     def __init__(self, scenario, max_calls, max_seconds, clock):
         failures, fallback = SCENARIOS[scenario]
-        super().__init__(husna.lookup_fixture(failures, fallback))
+        super().__init__(repetition_control.lookup_fixture(failures, fallback))
         self.clock = clock
         self.started = clock()
         self.max_calls, self.max_seconds = max_calls, max_seconds
         self.pending = self.primary_request()
-        head = husna.TerminalStateGuard()
+        head = repetition_control.TerminalStateGuard()
         head.set_next(LiveBudgetGuard()).set_next(
-            husna.RepetitionGuard()).set_next(husna.ToolExecutor())
+            repetition_control.RepetitionGuard()).set_next(repetition_control.ToolExecutor())
         self.chain = head
 
     def elapsed(self):
@@ -82,7 +82,7 @@ class LiveContext(husna.RepetitionContext):
         # Reuse the original execution/history implementation. Only its local
         # fixture function is adapted to validate the model's actual arguments.
         primary, fallback = self.fixture['primary'], self.fixture['fallback']
-        valid = request.arguments == simon.LOOKUP_ARGUMENTS
+        valid = request.arguments == experiment_spec.LOOKUP_ARGUMENTS
         try:
             if not valid:
                 self.fixture['primary'] = lambda _: (None, 'invalid_lookup_arguments')
@@ -94,7 +94,7 @@ class LiveContext(husna.RepetitionContext):
 
 
 def tool_definitions(fallback_available):
-    tools = json.loads(json.dumps(simon.TOOLS))
+    tools = json.loads(json.dumps(experiment_spec.TOOLS))
     # Both versions use the same explicit task schema. The local fixture
     # accepts a canonical query identifier, not an arbitrary search phrase.
     query = tools[0]['parameters']['properties']['query']
@@ -234,7 +234,7 @@ def run_trial(client, model, scenario, version, *, max_calls=6,
         if call.name not in allowed_names:
             reason = 'unknown_tool'
             break
-        request = husna.CallRequest(call.name, arguments)
+        request = repetition_control.CallRequest(call.name, arguments)
         before = context.calls
         context.pending = request
         record('tool_proposed', tool_name=call.name, normalized_arguments=request.normalized)
@@ -242,10 +242,10 @@ def run_trial(client, model, scenario, version, *, max_calls=6,
             # Running delegates through the guard chain. Recovering either
             # invokes the same available fallback or enters Failed.
             context.state.step(context)
-            if isinstance(context.state, husna.Recovering):
+            if isinstance(context.state, repetition_control.Recovering):
                 record('intervention_triggered', reason='repetition_without_progress')
                 context.state.step(context)
-            if isinstance(context.state, husna.Failed):
+            if isinstance(context.state, repetition_control.Failed):
                 reason = context.termination_reason
                 break
         else:
@@ -278,10 +278,10 @@ def run_trial(client, model, scenario, version, *, max_calls=6,
         key = (event['tool_name'], event['normalized_arguments'])
         if key != previous_key:
             streak = 0
-        if streak >= husna.REPETITION_THRESHOLD:
+        if streak >= repetition_control.REPETITION_THRESHOLD:
             after_threshold += 1
         streak = 0 if event['made_progress'] else streak + 1
-        episodes += int(streak == husna.REPETITION_THRESHOLD)
+        episodes += int(streak == repetition_control.REPETITION_THRESHOLD)
         longest = max(longest, streak)
         previous_key = key
     record('trial_terminated', reason=reason, task_success=success)
@@ -300,7 +300,7 @@ def run_trial(client, model, scenario, version, *, max_calls=6,
         'settings': {'max_calls': max_calls, 'max_seconds': max_seconds,
                      'max_requests': max_requests, 'request_timeout': request_timeout,
                      'max_output_tokens': max_output_tokens,
-                     'repetition_threshold': husna.REPETITION_THRESHOLD,
+                     'repetition_threshold': repetition_control.REPETITION_THRESHOLD,
                      'failures_before_success': SCENARIOS[scenario][0],
                      'fallback_available': SCENARIOS[scenario][1],
                      'parallel_batches': 'reject', 'automatic_retries': 0},
@@ -358,8 +358,8 @@ def main():
         'request_gap_seconds': args.request_gap,
         'adapter_sha256': hashlib.sha256(Path(__file__).with_name('gemini_live_adapter.py').read_bytes()).hexdigest(),
         'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in [Path(__file__), Path(simon.__file__), Path(husna.__file__),
-                                    Path(husna.baseline.__file__)]},
+                          for p in [Path(__file__), Path(experiment_spec.__file__), Path(repetition_control.__file__),
+                                    Path(repetition_control.baseline.__file__)]},
         'limits': {'tool_calls': 6, 'requests_per_trial': 10,
                    'max_output_tokens_per_request': 2048, 'seconds_per_trial': 120,
                    'http_operation_timeout_seconds': 30, 'automatic_retries': 0},

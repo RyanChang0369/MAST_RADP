@@ -1,0 +1,11 @@
+previous_identifier,current_identifier
+SIMON_SOURCE,PROTOTYPE_SOURCE
+simon,experiment_spec
+husna,repetition_control
+simon_csv,additional_reviews_csv
+SIMON_AUTOGEN_CASE_IDS,ADDITIONAL_AUTOGEN_CASE_IDS
+RUN_SIMON_AUTOGEN_GEMINI,RUN_ADDITIONAL_AUTOGEN_GEMINI
+simon_autogen_cases,additional_autogen_cases
+Simon_Njewa_Contribution[.zip],additional_issue_contribution[.zip]
+local branch: ahmad/classifier-full-run,local branch: final-project
+local branch: ahmad/step7-grok,local branch: archive/reference-comparison
