@@ -1,3 +1,5 @@
+> Historical checkpoint: this document describes an earlier classifier state. It is retained for provenance; use the root README and current notebook for navigation.
+
 Current navigation: the active notebook has project Steps 1–6, with classifier substeps 6.1–6.8. Use 6.8 for the refreshed post-batch results and the one live-batch control. Latest cleanup: all 14 code cells and 29 tests passed. The full evaluation is stopped on Gemini HTTP 503, not complete. Older counts below are historical snapshots; the notebook reads current records.
 
 # Step 6 — eight required substeps

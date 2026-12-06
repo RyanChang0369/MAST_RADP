@@ -1,7 +1,7 @@
 """Step 13 - T1 fixed demo: Chain of Responsibility guards with State-based recovery.
 
 Holds the baseline conditions constant: the same lookup task, normalized
-arguments, fault fixtures, MAX_CALLS and MAX_SECONDS as t1_repetition_baseline.py.
+arguments, fault fixtures, MAX_CALLS and MAX_SECONDS as repetition_baseline.py.
 Only the control structure changes. This is a deterministic demonstration of
 programmed behaviour, not evidence of spontaneous model behaviour. No API calls.
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 DEMOS = Path(__file__).resolve().parent
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
-import t1_repetition_baseline as baseline  # noqa: E402
+import repetition_baseline as baseline  # noqa: E402
 
 MAX_CALLS = baseline.MAX_CALLS          # same hard call cap as the baseline
 MAX_SECONDS = baseline.MAX_SECONDS      # same hard time cap as the baseline
@@ -68,7 +68,7 @@ def polling_fixture(outputs):
 
 
 SCENARIOS = [
-    # The first three fixtures are identical to t1_repetition_baseline.py.
+    # The first three fixtures are identical to repetition_baseline.py.
     ("normal", lookup_fixture(0)),
     ("transient_fault", lookup_fixture(2)),
     ("persistent_fault", lookup_fixture(None)),
@@ -94,7 +94,7 @@ def classify(final_state, termination_reason):
 
 
 # ---------------------------------------------------------------------------
-# Baseline control flow on any fixture (same loop as t1_repetition_baseline.py)
+# Baseline control flow on any fixture (same loop as repetition_baseline.py)
 # ---------------------------------------------------------------------------
 def run_baseline_control(scenario, fixture):
     started = time.perf_counter()
@@ -381,7 +381,7 @@ def run_all():
     fixed_runs = [run_fixed(name, fx) for name, fx in SCENARIOS]
 
     # Holding conditions constant: the baseline control flow here must reproduce
-    # Ahmad's t1_repetition_baseline.py results on the three shared fixtures.
+    # Ahmad's repetition_baseline.py results on the three shared fixtures.
     for name, failures in (("normal", 0), ("transient_fault", 2), ("persistent_fault", None)):
         original = baseline.run_baseline(name, failures)
         mine = next(r for r in baseline_runs if r["scenario"] == name)

@@ -1,8 +1,13 @@
+# Legacy prototype checks; run from the project root.
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demos"))
+
 
 import json
 from types import SimpleNamespace
 
-import t1_live_agent_baseline as agent
+import legacy_agent_prototype as agent
 
 
 # ---------------------------------------------------------

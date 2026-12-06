@@ -8,10 +8,10 @@ is the Step 13 intervention in the fixed agent: a Chain of Responsibility guard
 State-based recovery (Running, Recovering, Completed, Failed).
 
 Commands (run from the MAST_RADP folder):
-    python demos/step15_live_agent.py selftest              # offline check with a mock model, no API calls
-    python demos/step15_live_agent.py pilot                 # 2 paired trials per condition (live API)
-    python demos/step15_live_agent.py main --trials 6       # main experiment (live API, resumable)
-    python demos/step15_live_agent.py analyze --experiment <folder name>
+    python demos/live_agent_experiment.py selftest              # offline check with a mock model, no API calls
+    python demos/live_agent_experiment.py pilot                 # 2 paired trials per condition (live API)
+    python demos/live_agent_experiment.py main --trials 6       # main experiment (live API, resumable)
+    python demos/live_agent_experiment.py analyze --experiment <folder name>
 
 The API key is read from the GEMINI_API_KEY environment variable or the local .env file.
 It is sent only in the request header and is never printed or written to any log.
@@ -34,7 +34,7 @@ DEMOS = Path(__file__).resolve().parent
 ROOT = DEMOS.parent
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
-import t1_repetition_fixed as t1  # noqa: E402  (reuses the Step 13 pattern classes)
+import repetition_guarded as t1  # noqa: E402  (reuses the Step 13 pattern classes)
 
 OUTPUT_ROOT = ROOT / "saved_results" / "step15"
 
@@ -580,7 +580,7 @@ def run_experiment(phase, trials, seed, client=None, experiment=None, quiet=Fals
                           f"repetition_failure={result['repetition_failure']}")
     except QuotaPause as exc:
         print(str(exc))
-        print(f"Resume with: python demos/step15_live_agent.py {phase} --experiment {folder.name}")
+        print(f"Resume with: python demos/live_agent_experiment.py {phase} --experiment {folder.name}")
     return folder
 
 

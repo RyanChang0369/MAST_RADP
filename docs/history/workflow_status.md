@@ -1,3 +1,5 @@
+> Historical checkpoint: this document describes an earlier classifier state. It is retained for provenance; use the root README and current notebook for navigation.
+
 # Consolidated workflow and Step 6 status
 
 ## How to use the notebook
@@ -67,7 +69,7 @@ Read data/processed/step6_consolidated_audit/full_evaluation_status.json or note
 
 ## Eight-requirement notebook and provider stop
 
-The active notebook has been reorganized to match the eight original Step 6 requirements; the former seventeen extension/recovery milestones are archived. See STEP6_CHECKLIST.md. All nine current code cells passed offline. The broader worker stopped on Gemini HTTP 503, preserving the failed request without retry: 65 valid, 19 invalid_response, 2 earlier error, 1 request_error, 1 generation_started and 1 blocked development records; 1,125 development and all 323 held-out traces remain unattempted at the stop checkpoint. No classifier prompt/schema changes were made during held-out evaluation; no held-out request has occurred. Section 8 displays direct current-record coverage. Human manual sign-off is not fabricated.
+The active notebook has been reorganized to match the eight original Step 6 requirements; the former seventeen extension/recovery milestones are archived. See docs/history/classifier_evaluation_checklist.md. All nine current code cells passed offline. The broader worker stopped on Gemini HTTP 503, preserving the failed request without retry: 65 valid, 19 invalid_response, 2 earlier error, 1 request_error, 1 generation_started and 1 blocked development records; 1,125 development and all 323 held-out traces remain unattempted at the stop checkpoint. No classifier prompt/schema changes were made during held-out evaluation; no held-out request has occurred. Section 8 displays direct current-record coverage. Human manual sign-off is not fabricated.
 
 ## Latest Steps 1–6 cleanup
 

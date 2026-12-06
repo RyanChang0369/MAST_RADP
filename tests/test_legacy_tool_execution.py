@@ -1,6 +1,11 @@
+# Legacy prototype checks; run from the project root.
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demos"))
+
 import json
 
-from t1_live_agent_baseline import (
+from legacy_agent_prototype import (
     ExperimentState,
     SCENARIOS,
     execute_primary_lookup

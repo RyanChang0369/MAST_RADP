@@ -1,7 +1,7 @@
 """Step 14 - Run broken (baseline) and fixed demos on the same fixtures and record outcomes.
 
 Usage (from the MAST_RADP folder):
-    python demos/step14_run_outcomes.py
+    python demos/evaluate_deterministic_interventions.py
 
 Writes saved_results/step14/<UTC timestamp>/ with the before/after results table,
 metric definitions, full event logs for both versions, the regression review,
@@ -23,9 +23,9 @@ ROOT = DEMOS.parent
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
 
-import t1_repetition_fixed as t1  # noqa: E402
-import t2_termination_fixed as t2  # noqa: E402
-import t3_verification_fixed as t3  # noqa: E402
+import repetition_guarded as t1  # noqa: E402
+import termination_state_controller as t2  # noqa: E402
+import verification_template_method as t3  # noqa: E402
 
 N_REPEATS = 3  # Confirms determinism only; repeated deterministic runs are not independent evidence.
 
@@ -201,7 +201,7 @@ def review_regressions(rows):
 
 def run_tests():
     stream = io.StringIO()
-    suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_step13_fixed_demos")
+    suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_deterministic_interventions")
     result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
     return {"tests_run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
             "successful": result.wasSuccessful(), "output": stream.getvalue()}
@@ -228,19 +228,19 @@ REPRODUCE = """# Step 14 - How to reproduce
 Run from the MAST_RADP folder with the project virtual environment active.
 
 ```
-python demos/step14_run_outcomes.py
-python -m unittest tests.test_step13_fixed_demos -v
+python demos/evaluate_deterministic_interventions.py
+python -m unittest tests.test_deterministic_interventions -v
 ```
 
 Optional: run each demo on its own.
 
 ```
-python demos/t1_repetition_baseline.py
-python demos/t1_repetition_fixed.py
-python demos/t2_termination_baseline.py
-python demos/t2_termination_fixed.py
-python demos/t3_verification_baseline.py
-python demos/t3_verification_fixed.py
+python demos/repetition_baseline.py
+python demos/repetition_guarded.py
+python demos/termination_baseline.py
+python demos/termination_state_controller.py
+python demos/verification_baseline.py
+python demos/verification_template_method.py
 ```
 
 - Requirements: Python 3.10 or newer, standard library only. No API keys, network or randomness.

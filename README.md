@@ -1,72 +1,176 @@
-<p align="center">
-  <img src="assets/mas22.jpg" alt="MAST Logo" width="300"/>
-</p>
+# From Failure to Fix
 
-Our blogpost: https://sites.google.com/berkeley.edu/mast/
+Extending the MAST Multi-Agent Failure Taxonomy with Design-Pattern-Based Remediation.
+This CIS 566 course project builds on the original MAST repository and dataset.
+It adds diagnostic processing, a reviewed issue sample, deterministic baseline/
+intervention comparisons, and two separate Gemini live-agent investigations.
+The upstream research is credited below; this project does not claim authorship
+of its taxonomy, source traces or original annotation resources.
 
-This repository contains the code and the data for the paper "Why Do Multi-Agent Systems Fail?" [https://arxiv.org/pdf/2503.13657](https://arxiv.org/pdf/2503.13657v2)
+## Repository navigation
 
+| Purpose | Location |
+|---|---|
+| Main diagnostic notebook and project analysis | `llm_judge_pipeline.ipynb` |
+| Versioned classifier implementation | `gemini_workflow.py` |
+| Reviewed additional GitHub issue notebook | `github_issue_classification_reviewed.ipynb` |
+| Earlier issue notebook (historical draft) | `github_issue_classification_historical.ipynb` |
+| Final additional eight-case review | `additional_issue_labels_reviewed.csv` |
+| Earlier labels (historical draft, not scoring input) | `additional_issue_labels_draft.csv` |
+| Seventeen-case issue inventory | `data/step8/github_cases.json` |
+| Deterministic demonstrations | `demos/repetition_*`, `demos/termination_*`, `demos/verification_*` |
+| Deterministic paired evaluation | `demos/evaluate_deterministic_interventions.py` |
+| Primary live-agent experiment | `demos/live_agent_experiment.py` |
+| Separate live-agent pilot comparison | `demos/live_agent_pilot_comparison.py` |
+| Gemini pilot transport | `demos/gemini_live_adapter.py` |
+| Offline tests | `tests/` |
+| Saved experiments and provenance | `saved_results/` |
+| Previous-to-current filenames | [docs/filename_map.md](docs/filename_map.md) |
+| Machine-readable filename map | [docs/filename_map.csv](docs/filename_map.csv) |
 
-In this paper, we present the first comprehensive study of MAS challenges: MAST (Multi-Agent Systems Failure Taxonomy).
+The main notebook remains the canonical workflow. Draft notebooks and label files
+are preserved to distinguish earlier work from the reviewed issue export.
+Historic classifier status notes are in `docs/history/`; their checkpoint counts
+and instructions are not statements of current project status.
 
-![A Taxonomy of MAS Failure Modes](assets/taxonomy_v11_cropped-1.png)
-![Study Workflow](assets/arxiv_figure_v2_cropped-1.png)
+## Setup
 
-## News! We just released our dataset with over 1K annotated MAS traces [https://arxiv.org/pdf/2503.13657v2](https://huggingface.co/datasets/mcemri/MAD)
+Use Python 3.11 and the repository's `requirements.txt`. From the repository root:
 
-For LLM-as-a-Judge annotated traces:
-```
-from huggingface_hub import hf_hub_download
-import pandas as pd
-import json
-
-REPO_ID = "mcemri/MAD"
-FILENAME = "MAD_full_dataset.json"
-
-file_path =  hf_hub_download(repo_id=REPO_ID, filename=FILENAME, repo_type="dataset")
-with open(file_path, "r") as f:
-    data = json.load(f)
-
-print(f"Loaded {len(data)} records (full dataset).")
-```
-
-For human annotated traces:
-```
-FILENAME = "MAD_human_labelled_dataset.json"
-
-file_path =  hf_hub_download(repo_id=REPO_ID, filename=FILENAME, repo_type="dataset")
-with open(file_path, "r") as f:
-    data = json.load(f)
-
-print(f"Loaded {len(data)} records (human labelled).")
-```
-
-If you find this work useful, please cite it as follows:
-
-```bibtex
-@article{cemri2025multi,
-  title={Why Do Multi-Agent LLM Systems Fail?},
-  author={Cemri, Mert and Pan, Melissa Z and Yang, Shuyi and Agrawal, Lakshya A and Chopra, Bhavya and Tiwari, Rishabh and Keutzer, Kurt and Parameswaran, Aditya and Klein, Dan and Ramchandran, Kannan and others},
-  journal={arXiv preprint arXiv:2503.13657},
-  year={2025}
-}
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+If an existing project environment works, use it rather than recreating it.
+Dependencies are pinned in the supplied requirements; environment reproduction
+also depends on those package versions being available for the target platform.
 
-## Step 6 tests on a fresh clone
+## Offline verification
 
-Use the project Python environment with requirements installed, then run:
+With the project environment active, run from the repository root:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-Tests do not require running the notebook, downloading datasets, providing an API key, or making Gemini requests. `get_mode()` restores any missing historical Python source witnesses under `backups/workflow_consolidation_20261019_103221/` from the exact embedded source in `gemini_workflow.py`, verifying SHA-256 hashes. These generated Python sources are not trace data or saved experiment results; the backups directory remains ignored by Git. Differing existing files are preserved and reported as errors, never silently overwritten.
+These checks use local fixtures or mock clients; they do not make live model
+requests. They can restore missing historical source witnesses from the frozen,
+hash-verified sources embedded in `gemini_workflow.py`. This restoration does not
+download datasets or recreate model results. Existing differing witness files
+are reported, not silently overwritten.
 
-For explicit source-only restoration (no dataset download):
+Useful focused commands:
 
 ```powershell
-python -c "import gemini_workflow as w; print(w.restore_historical_sources())"
+python -m unittest discover -s tests -p test_deterministic_interventions.py -v
+python -m unittest discover -s tests -p test_live_agent_experiment.py -v
+python -m unittest discover -s tests -p test_live_agent_pilot.py -v
+python -m unittest discover -s tests -p test_gemini_live_adapter.py -v
+python demos/live_agent_experiment.py selftest
+python demos/live_agent_pilot_comparison.py
 ```
 
-The notebook's first setup cell separately restores support artifacts and downloads/verifies public datasets when needed. It does not recreate saved model results. Clean-copy regression: 32 tests passed with no pre-existing backups/data/results and network blocked.
+The final command exits offline unless `--live` is explicitly supplied.
+`demos/legacy_agent_prototype.py` is a preserved initial prototype, not the
+Gemini experiment entry point. Its standalone checks are available as
+`tests/test_legacy_agent_mock.py` and `tests/test_legacy_tool_execution.py`.
+
+## Deterministic demonstrations
+
+```powershell
+python demos/evaluate_deterministic_interventions.py
+```
+
+This runs the matched local cases, checks outcomes and creates a new timestamped
+Step 14 result folder. No API key or network is required. Individual scripts can
+also be run directly:
+
+```powershell
+python demos/repetition_baseline.py
+python demos/repetition_guarded.py
+python demos/termination_baseline.py
+python demos/termination_state_controller.py
+python demos/verification_baseline.py
+python demos/verification_template_method.py
+```
+
+Repetition uses Chain of Responsibility with State-based recovery; termination
+uses State; verification uses Template Method. Containment is not task success:
+the repetition guard has a documented longer-transient-fault regression, and a
+validator failure produces a deliberate fail-closed rejection.
+
+## Inspect existing live results
+
+The primary experiment and separate pilot both use Gemini but have different
+tasks, settings and recovery protocols. Do not pool them as one experiment.
+
+Primary experiment:
+
+- `saved_results/step15/pilot_20261203T223740Z/`: 12 pilot trials, protocol v1.
+- `saved_results/step15/pilot_20261203T230149Z/`: 12 pilot trials, protocol v2.
+- `saved_results/step15/main_20261203T230824Z/`: 30 main trials.
+- Total: 54 trials, including the two pilots. The main run alone has 30.
+
+Separate pilot comparison:
+
+- `saved_results/step15/20261204T040849384136Z/`: one API-error attempt.
+- `saved_results/step15/20261204T041125600460Z/`: two normal-case trials;
+  `answer_format_review.json` preserves a separate post-hoc review of the
+  original bare-JSON scoring, accepting a single JSON fence.
+- `saved_results/step15/20261204T041400659470Z/`: four fault-case trials.
+- Total: seven recorded attempts, six without an API error.
+
+No repetition event or guard activation was observed in these recorded live
+runs. This does not establish a live improvement from the intervention.
+Mock outcomes are software tests, not additional live observations.
+
+Existing primary results can be reanalyzed without API calls:
+
+```powershell
+python demos/live_agent_experiment.py analyze --experiment main_20261203T230824Z
+```
+
+This rewrites derived analysis files for that folder. Inspect raw trial JSON or
+the existing tables directly when you only need a read-only review.
+
+## Live execution is separate
+
+Both live entry points consume Gemini project quota. Use local `GEMINI_API_KEY`
+configuration; never commit credentials, `.env` files or virtual environments.
+Review the current API limits and experiment plan before starting requests.
+Do not run multiple experiments or the classifier against shared quota at once.
+
+- Primary runner: `python demos/live_agent_experiment.py --help`.
+  Its `pilot` and `main` subcommands are LIVE, not offline tests.
+- Separate runner: `python demos/live_agent_pilot_comparison.py --help`.
+  It requires `--live` for requests. See [the pilot protocol](docs/live_agent_pilot_protocol.md).
+
+The classifier notebook has its own setup and request controls. Some setup cells
+may download the pinned public dataset when missing. Keep inference flags off
+when inspecting saved results; do not use Run All as an instruction to start
+new model evaluations. Classifier coverage and human-reference validation remain
+partial, as documented in the paper and saved records.
+
+## Artifact names and historical integrity
+
+The [filename map](docs/filename_map.md) records all 24 renamed source/documents.
+Active imports, notebook source cells, tests and current instructions use the new
+paths. Raw results, recorded source hashes, timestamps, trace identities and
+historical notebook outputs retain their original values. Use the map when
+following older artifact references. The original run commit remains the source
+of truth for exact historical reproduction.
+
+## Upstream research and attribution
+
+This repository is derived from the MAST project accompanying *Why Do
+Multi-Agent LLM Systems Fail?* by Cemri et al. (2025).
+
+- Paper: https://arxiv.org/abs/2503.13657
+- Original repository: https://github.com/multi-agent-systems-failure-taxonomy/MAST
+- Dataset used by this project: https://huggingface.co/datasets/mcemri/MAD
+- Upstream repository description and citation: [docs/upstream/README.md](docs/upstream/README.md)
+
+Original assets, source traces and annotation resources retain their upstream
+attribution. The root README describes the course project's additions rather
+than presenting the original MAST study as work performed by this team.

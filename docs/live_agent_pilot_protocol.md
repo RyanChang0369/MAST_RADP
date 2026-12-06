@@ -21,11 +21,12 @@ The mock model's retries are programmed test inputs, not real-model evidence.
 ## Offline checks
 
 ```powershell
-python -m unittest discover -s tests -p "test_step15*.py" -v
-python demos/t1_live_comparison.py
+python -m unittest discover -s tests -p test_live_agent_pilot.py -v
+python -m unittest discover -s tests -p test_gemini_live_adapter.py -v
+python demos/live_agent_pilot_comparison.py
 ```
 
-There are 22 offline tests. The second command exits without requesting an API
+The two test modules contain 25 offline tests. The final command exits without requesting an API
 key, loading .env, or calling any provider. The classifier notebook is separate.
 
 ## Conditions and outcomes
@@ -85,7 +86,7 @@ before making a live request. Do not guess a different model from examples.
 Start with normal-task baseline/fixed runs to verify API compatibility:
 
 ```powershell
-python demos/t1_live_comparison.py --live --scenarios normal --repeats 1
+python demos/live_agent_pilot_comparison.py --live --scenarios normal --repeats 1
 ```
 
 This is two pilot trials, not a completed experiment. It allows at most 20
@@ -96,7 +97,7 @@ batch with partial and completed records retained.
 Only after reviewing that pilot, run the fault scenarios with agreed quota:
 
 ```powershell
-python demos/t1_live_comparison.py --live --scenarios normal transient_fault persistent_fault --repeats 1
+python demos/live_agent_pilot_comparison.py --live --scenarios normal transient_fault persistent_fault --repeats 1
 ```
 
 That is six trials, at most 60 requests. The additional long_transient_fault

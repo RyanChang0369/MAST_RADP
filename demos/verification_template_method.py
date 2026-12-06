@@ -2,7 +2,7 @@
 
 Holds the baseline conditions constant: the same simulated addition (2 + 3),
 EXPECTED_RESULT, seeded artifacts, MAX_CALLS and MAX_SECONDS as
-t3_verification_baseline.py. Only the workflow structure changes.
+verification_baseline.py. Only the workflow structure changes.
 Deterministic demonstration, not evidence of spontaneous model behaviour. No API calls.
 """
 import ast
@@ -16,7 +16,7 @@ from pathlib import Path
 DEMOS = Path(__file__).resolve().parent
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
-import t3_verification_baseline as baseline  # noqa: E402
+import verification_baseline as baseline  # noqa: E402
 
 EXPECTED_RESULT = baseline.EXPECTED_RESULT
 MAX_CALLS = baseline.MAX_CALLS

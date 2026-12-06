@@ -8,9 +8,9 @@ DEMOS = Path(__file__).resolve().parents[1] / "demos"
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
 
-import t1_repetition_fixed as t1  # noqa: E402
-import t2_termination_fixed as t2  # noqa: E402
-import t3_verification_fixed as t3  # noqa: E402
+import repetition_guarded as t1  # noqa: E402
+import termination_state_controller as t2  # noqa: E402
+import verification_template_method as t3  # noqa: E402
 
 
 class T1RepetitionFixedTests(unittest.TestCase):

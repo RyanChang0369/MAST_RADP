@@ -8,7 +8,7 @@ from pathlib import Path
 DEMOS = Path(__file__).resolve().parents[1] / "demos"
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
-import step15_live_agent as s15  # noqa: E402
+import live_agent_experiment as s15  # noqa: E402
 
 
 class Step15HarnessTests(unittest.TestCase):

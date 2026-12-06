@@ -1,0 +1,99 @@
+Filename cleanup verification, December 6, 2026
+
+79 unittest tests passed with socket connections blocked.
+Primary experiment selftest: 18 mock trials passed.
+Separate pilot entry point: offline default exit passed.
+Legacy mock scenarios: four passed.
+Legacy local tool scenarios: script completed successfully.
+Python source and notebook code syntax checks passed.
+612 historical result files verified byte-identical.
+All three notebooks retained their recorded outputs unchanged.
+No live API calls made. Paper and slides not modified.
+
+Command: python -m unittest discover -s tests -v
+
+ffffffffffff valid 100 input tokens
+test_all_modes_deny_api_even_with_allow_api (test_consolidation.ConsolidationTests.test_all_modes_deny_api_even_with_allow_api) ... ok
+test_explicit_modes (test_consolidation.ConsolidationTests.test_explicit_modes) ... ok
+test_historical_source_hashes (test_consolidation.ConsolidationTests.test_historical_source_hashes) ... ok
+test_recovery_preserves_prompt_and_schema (test_consolidation.ConsolidationTests.test_recovery_preserves_prompt_and_schema) ... ok
+test_v3_revision_preserves_trace_schema_and_guards (test_consolidation.ConsolidationTests.test_v3_revision_preserves_trace_schema_and_guards) ... ok
+test_chain_of_responsibility_structure (test_deterministic_interventions.T1RepetitionFixedTests.test_chain_of_responsibility_structure) ... ok
+test_conditions_match_baseline (test_deterministic_interventions.T1RepetitionFixedTests.test_conditions_match_baseline) ... ok
+test_expected_outcomes (test_deterministic_interventions.T1RepetitionFixedTests.test_expected_outcomes) ... ok
+test_legitimate_repeats_with_progress_not_blocked (test_deterministic_interventions.T1RepetitionFixedTests.test_legitimate_repeats_with_progress_not_blocked) ... ok
+test_normal_and_transient_success_preserved (test_deterministic_interventions.T1RepetitionFixedTests.test_normal_and_transient_success_preserved) ... ok
+test_persistent_fault_contained_without_cap (test_deterministic_interventions.T1RepetitionFixedTests.test_persistent_fault_contained_without_cap) ... ok
+test_terminal_states_reject_work (test_deterministic_interventions.T1RepetitionFixedTests.test_terminal_states_reject_work) ... ok
+test_expected_outcomes (test_deterministic_interventions.T2TerminationFixedTests.test_expected_outcomes) ... ok
+test_no_false_completion_and_no_extra_work (test_deterministic_interventions.T2TerminationFixedTests.test_no_false_completion_and_no_extra_work) ... ok
+test_stale_flag_ignored (test_deterministic_interventions.T2TerminationFixedTests.test_stale_flag_ignored) ... ok
+test_state_classes_control_behaviour (test_deterministic_interventions.T2TerminationFixedTests.test_state_classes_control_behaviour) ... ok
+test_abstract_steps_required (test_deterministic_interventions.T3VerificationFixedTests.test_abstract_steps_required) ... ok
+test_expected_outcomes (test_deterministic_interventions.T3VerificationFixedTests.test_expected_outcomes) ... ok
+test_incorrect_artifacts_never_accepted (test_deterministic_interventions.T3VerificationFixedTests.test_incorrect_artifacts_never_accepted) ... ok
+test_template_method_not_overridden (test_deterministic_interventions.T3VerificationFixedTests.test_template_method_not_overridden) ... ok
+test_absent_requires_rationale_but_not_quote (test_evidence_v2.EvidenceV2Tests.test_absent_requires_rationale_but_not_quote) ... ok
+test_api_guard (test_evidence_v2.EvidenceV2Tests.test_api_guard) ... ok
+test_duplicate_category_rejected (test_evidence_v2.EvidenceV2Tests.test_duplicate_category_rejected) ... ok
+test_duplicate_nested_key_rejected (test_evidence_v2.EvidenceV2Tests.test_duplicate_nested_key_rejected) ... ok
+test_full_trace_preserved (test_evidence_v2.EvidenceV2Tests.test_full_trace_preserved) ... ok
+test_insufficient_is_not_false (test_evidence_v2.EvidenceV2Tests.test_insufficient_is_not_false) ... ok
+test_missing_and_extra_category_rejected (test_evidence_v2.EvidenceV2Tests.test_missing_and_extra_category_rejected) ... ok
+test_nonfinite_rejected (test_evidence_v2.EvidenceV2Tests.test_nonfinite_rejected) ... ok
+test_positive_requires_quotes (test_evidence_v2.EvidenceV2Tests.test_positive_requires_quotes) ... ok
+test_quotes_exact_and_offsets_saved (test_evidence_v2.EvidenceV2Tests.test_quotes_exact_and_offsets_saved) ... ok
+test_repetition_and_termination_need_two_distinct_spans (test_evidence_v2.EvidenceV2Tests.test_repetition_and_termination_need_two_distinct_spans) ... ok
+test_score_abstention_and_repeatability (test_evidence_v2.EvidenceV2Tests.test_score_abstention_and_repeatability) ... ok
+test_transport_does_not_retry (test_evidence_v2.EvidenceV2Tests.test_transport_does_not_retry) ... ok
+test_unknown_decision_rejected (test_evidence_v2.EvidenceV2Tests.test_unknown_decision_rejected) ... ok
+test_windows_save_fallback_preserves_snapshot (test_evidence_v2.EvidenceV2Tests.test_windows_save_fallback_preserves_snapshot) ... ok
+test_wrong_fields_rejected (test_evidence_v2.EvidenceV2Tests.test_wrong_fields_rejected) ... ok
+test_budget_stops_before_generation (test_full_batch.FullBatchTests.test_budget_stops_before_generation) ... ok
+test_heldout_blocked_while_development_unattempted (test_full_batch.FullBatchTests.test_heldout_blocked_while_development_unattempted) ... ok
+test_oversized_is_blocked_intact_not_budget_loop (test_full_batch.FullBatchTests.test_oversized_is_blocked_intact_not_budget_loop) ... ok
+test_post_batch_summary_uses_current_totals_and_new_error (test_full_batch.FullBatchTests.test_post_batch_summary_uses_current_totals_and_new_error) ... ok
+test_quiet_mode_keeps_per_trace_logs_out_of_notebook (test_full_batch.FullBatchTests.test_quiet_mode_keeps_per_trace_logs_out_of_notebook) ... ok
+test_request_error_stops_and_is_not_retried (test_full_batch.FullBatchTests.test_request_error_stops_and_is_not_retried) ... ok
+test_token_preflight_failure_stops_without_generation (test_full_batch.FullBatchTests.test_token_preflight_failure_stops_without_generation) ... ok
+test_valid_and_no_repeat_generation (test_full_batch.FullBatchTests.test_valid_and_no_repeat_generation) ... ok
+test_gemini_end_to_end_normal_and_transient (test_gemini_live_adapter.GeminiAdapterTests.test_gemini_end_to_end_normal_and_transient) ... ok
+test_gemini_end_to_end_persistent_and_recovery (test_gemini_live_adapter.GeminiAdapterTests.test_gemini_end_to_end_persistent_and_recovery) ... ok
+test_history_resets_for_new_trial (test_gemini_live_adapter.GeminiAdapterTests.test_history_resets_for_new_trial) ... ok
+test_model_parts_signatures_and_function_ids_preserved (test_gemini_live_adapter.GeminiAdapterTests.test_model_parts_signatures_and_function_ids_preserved) ... ok
+test_pacing_counts_against_request_deadline (test_gemini_live_adapter.GeminiAdapterTests.test_pacing_counts_against_request_deadline) ... ok
+test_query_identifier_is_explicit_for_both_tools (test_gemini_live_adapter.GeminiAdapterTests.test_query_identifier_is_explicit_for_both_tools) ... ok
+test_quota_error_is_logged_once_without_retry (test_gemini_live_adapter.GeminiAdapterTests.test_quota_error_is_logged_once_without_retry) ... ok
+test_rest_endpoint_and_payload (test_gemini_live_adapter.GeminiAdapterTests.test_rest_endpoint_and_payload) ... ok
+test_token_usage_and_raw_response_logged (test_gemini_live_adapter.GeminiAdapterTests.test_token_usage_and_raw_response_logged) ... ok
+test_truncated_and_blocked_responses_not_success (test_gemini_live_adapter.GeminiAdapterTests.test_truncated_and_blocked_responses_not_success) ... ok
+test_answer_judging (test_live_agent_experiment.Step15HarnessTests.test_answer_judging) ... ok
+test_experiment_logs_and_analysis (test_live_agent_experiment.Step15HarnessTests.test_experiment_logs_and_analysis) ... ok
+test_fault_schedule_is_reproducible (test_live_agent_experiment.Step15HarnessTests.test_fault_schedule_is_reproducible) ... ok
+test_legitimate_retry_not_blocked (test_live_agent_experiment.Step15HarnessTests.test_legitimate_retry_not_blocked) ... ok
+test_plan_pairs_and_randomizes (test_live_agent_experiment.Step15HarnessTests.test_plan_pairs_and_randomizes) ... ok
+test_selftest_policies (test_live_agent_experiment.Step15HarnessTests.test_selftest_policies) ... ok
+test_shared_caps_and_prompt (test_live_agent_experiment.Step15HarnessTests.test_shared_caps_and_prompt) ... ok
+test_elapsed_deadline_prevents_requests (test_live_agent_pilot.ComparisonTests.test_elapsed_deadline_prevents_requests) ... ok
+test_error_record_preserved_without_raw_error_text (test_live_agent_pilot.ComparisonTests.test_error_record_preserved_without_raw_error_text) ... ok
+test_existing_pattern_participants_are_reused (test_live_agent_pilot.ComparisonTests.test_existing_pattern_participants_are_reused) ... ok
+test_final_answer_accepts_one_json_fence (test_live_agent_pilot.ComparisonTests.test_final_answer_accepts_one_json_fence) ... ok
+test_final_answer_rejects_prose_duplicates_and_wrong_schema (test_live_agent_pilot.ComparisonTests.test_final_answer_rejects_prose_duplicates_and_wrong_schema) ... ok
+test_hallucinated_success_is_not_task_success (test_live_agent_pilot.ComparisonTests.test_hallucinated_success_is_not_task_success) ... ok
+test_history_metrics_survive_later_success (test_live_agent_pilot.ComparisonTests.test_history_metrics_survive_later_success) ... ok
+test_long_transient_regression_is_visible (test_live_agent_pilot.ComparisonTests.test_long_transient_regression_is_visible) ... ok
+test_model_can_stop_without_retry (test_live_agent_pilot.ComparisonTests.test_model_can_stop_without_retry) ... ok
+test_normal_and_short_transient_success_preserved (test_live_agent_pilot.ComparisonTests.test_normal_and_short_transient_success_preserved) ... ok
+test_persistent_fault_contained (test_live_agent_pilot.ComparisonTests.test_persistent_fault_contained) ... ok
+test_recovery_uses_existing_state (test_live_agent_pilot.ComparisonTests.test_recovery_uses_existing_state) ... ok
+test_request_cap_and_protocol_errors (test_live_agent_pilot.ComparisonTests.test_request_cap_and_protocol_errors) ... ok
+test_same_model_prompt_tools_and_limits (test_live_agent_pilot.ComparisonTests.test_same_model_prompt_tools_and_limits) ... ok
+test_success_requires_final_answer (test_live_agent_pilot.ComparisonTests.test_success_requires_final_answer) ... ok
+test_differing_existing_witness_is_never_overwritten (test_source_bootstrap.SourceBootstrapTests.test_differing_existing_witness_is_never_overwritten) ... ok
+test_get_mode_restores_missing_sources_without_notebook_setup (test_source_bootstrap.SourceBootstrapTests.test_get_mode_restores_missing_sources_without_notebook_setup) ... ok
+test_restore_without_data_or_network (test_source_bootstrap.SourceBootstrapTests.test_restore_without_data_or_network) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 0.681s
+
+OK

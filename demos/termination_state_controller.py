@@ -2,7 +2,7 @@
 
 Holds the baseline conditions constant: the same artifact task, EXPECTED_OUTPUT,
 tool-signal fixtures (tool_signal_v2), MAX_CALLS and MAX_SECONDS as
-t2_termination_baseline.py. Only the lifecycle control changes.
+termination_baseline.py. Only the lifecycle control changes.
 Deterministic demonstration, not evidence of spontaneous model behaviour. No API calls.
 """
 import ast
@@ -15,7 +15,7 @@ from pathlib import Path
 DEMOS = Path(__file__).resolve().parent
 if str(DEMOS) not in sys.path:
     sys.path.insert(0, str(DEMOS))
-import t2_termination_baseline as baseline  # noqa: E402
+import termination_baseline as baseline  # noqa: E402
 
 EXPECTED_OUTPUT = baseline.EXPECTED_OUTPUT
 MAX_CALLS = baseline.MAX_CALLS

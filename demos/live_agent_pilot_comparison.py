@@ -19,7 +19,7 @@ from gemini_live_adapter import GeminiClient
 
 # Reuse Simon's static experiment specification without importing his OpenAI
 # module, constructing a client, loading secrets or requiring the OpenAI SDK.
-SIMON_SOURCE = Path(__file__).resolve().with_name('t1_live_agent_baseline.py')
+SIMON_SOURCE = Path(__file__).resolve().with_name('legacy_agent_prototype.py')
 _source_tree = ast.parse(SIMON_SOURCE.read_text(encoding='utf-8'))
 _spec = {}
 for _statement in _source_tree.body:
@@ -32,7 +32,7 @@ for _statement in _source_tree.body:
 if set(_spec) != {'SCENARIOS', 'LOOKUP_ARGUMENTS', 'TOOLS', 'AGENT_INSTRUCTIONS'}:
     raise RuntimeError("Simon's static experiment specification changed; review mapping")
 simon = SimpleNamespace(**_spec, __file__=str(SIMON_SOURCE))
-import t1_repetition_fixed as husna
+import repetition_guarded as husna
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {

@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'demos'))
-import t1_live_comparison as live
+import live_agent_pilot_comparison as live
 
 
 class MockClient:
