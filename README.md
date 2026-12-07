@@ -11,7 +11,6 @@ All final code, notebooks, results and logs are on the `final-project` branch.
 The final report and presentation describe the same results as this repository.
 
 **Team:** Husnaa Anwar Khan, Ahmad Jayeb, Simon Njewa and Ryan Chang
-(University of Michigan–Dearborn, CIS 566: Software Architecture and Design Patterns).
 
 ## Project links
 
