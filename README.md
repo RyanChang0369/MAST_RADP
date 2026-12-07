@@ -7,8 +7,35 @@ intervention comparisons, and two separate Gemini live-agent investigations.
 The upstream research is credited below; this project does not claim authorship
 of its taxonomy, source traces or original annotation resources.
 
-Current local integration branch: `final-project`. Coordinate the remote branch
-transition before replacing or deleting the previous shared branch.
+All final code, notebooks, results and logs are on the `final-project` branch.
+The final report and presentation describe the same results as this repository.
+
+**Team:** Husnaa Anwar Khan, Ahmad Jayeb, Simon Njewa and Ryan Chang
+(University of Michigan–Dearborn, CIS 566: Software Architecture and Design Patterns).
+
+## Project links
+
+- GitHub repository (final branch): https://github.com/RyanChang0369/MAST_RADP/tree/final-project
+- Final report (Overleaf): https://www.overleaf.com/project/6ada69c36c5da9bb3a7d5022
+
+## Results at a glance
+
+| Part | Result |
+|---|---|
+| Diagnostic classifier (Gemini, development set) | 480 completed responses, 349 valid (72.7%). 728 development and 323 held-out traces not classified. Low recall; labels used only as supporting evidence. |
+| GitHub issue review | 17 cases (6 AutoGen, 6 CrewAI, 5 LangGraph), 238 reviewed case–category decisions. |
+| Deterministic demonstrations | 14 matched scenarios. Baselines failed in 7; the fixed versions removed all 7 failures and kept normal behavior. One regression (T1 long transient fault) and one deliberate trade-off (T3 rejects when the validator crashes). |
+| Live-agent experiment | 54 trials (two 12-trial pilots and a 30-trial main run). No repetition events, so a live benefit of the T1 fix could not be measured. |
+
+## Design patterns and where they are implemented
+
+| Target (MAST category) | Pattern | Fixed version | Baseline |
+|---|---|---|---|
+| T1 Step repetition | Chain of Responsibility with State-based recovery | `demos/repetition_guarded.py` | `demos/repetition_baseline.py` |
+| T2 Termination | State | `demos/termination_state_controller.py` | `demos/termination_baseline.py` |
+| T3 Verification | Template Method | `demos/verification_template_method.py` | `demos/verification_baseline.py` |
+
+The UML class diagrams of the three fixes are in the final report (Fig. 2).
 
 ## Repository navigation
 
@@ -57,7 +84,8 @@ With the project environment active, run from the repository root:
 python -m unittest discover -s tests -v
 ```
 
-These checks use local fixtures or mock clients; they do not make live model
+The deterministic suite (`tests/test_deterministic_interventions.py`) contains
+the 15 regression tests reported in the paper. These checks use local fixtures or mock clients; they do not make live model
 requests. They can restore missing historical source witnesses from the frozen,
 hash-verified sources embedded in `gemini_workflow.py`. This restoration does not
 download datasets or recreate model results. Existing differing witness files
@@ -171,7 +199,8 @@ Multi-Agent LLM Systems Fail?* by Cemri et al. (2025).
 
 - Paper: https://arxiv.org/abs/2503.13657
 - Original repository: https://github.com/multi-agent-systems-failure-taxonomy/MAST
-- Dataset used by this project: https://huggingface.co/datasets/mcemri/MAD
+- Dataset used by this project: https://huggingface.co/datasets/mcemri/MAST-Data
+  (pinned revision `95118ac951421753cf1deb87ddea3b01e693c41b`, as downloaded by `gemini_workflow.py`)
 - Upstream repository description and citation: [docs/upstream/README.md](docs/upstream/README.md)
 
 Original assets, source traces and annotation resources retain their upstream
